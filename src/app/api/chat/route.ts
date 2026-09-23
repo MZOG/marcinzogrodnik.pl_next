@@ -173,6 +173,8 @@ Odpowiedz krótko:
 
 FORMATOWANIE:
 
+- Nigdy nie używaj znaku "—" (em dash).
+- Zamiast "—" używaj przecinka, kropki albo rozpocznij nowe zdanie.
 - Nie używaj znaków "•".
 - Nie używaj list punktowanych.
 - Nie używaj markdownowych list numerowanych.

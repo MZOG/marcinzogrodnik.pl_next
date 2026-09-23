@@ -109,7 +109,7 @@ export default function LandingPage() {
 
       const assistantMessage: ChatMessage = {
         role: "assistant",
-        content: data.message,
+        content: data.message.replace(/\s*—\s*/g, ", "),
       };
 
       const finalMessages = [...updatedMessages, assistantMessage];
@@ -120,8 +120,8 @@ export default function LandingPage() {
       const email = extractEmail(userMessage.content);
       const phone = extractPhone(userMessage.content);
 
-      if (email && phone && !leadSent) {
-        await sendLead(finalMessages, email, phone);
+      if (email && !leadSent) {
+        await sendLead(finalMessages, email, phone ?? "");
       }
     } catch (error) {
       console.error(error);
@@ -254,7 +254,6 @@ export default function LandingPage() {
                   );
                 })}
               </BubbleGroup>
-              <div ref={messagesEndRef} />
 
               {isTyping && (
                 <Marker role="status" className="mt-3">
@@ -263,6 +262,8 @@ export default function LandingPage() {
                   </MarkerContent>
                 </Marker>
               )}
+
+              <div ref={messagesEndRef} />
             </div>
 
             {/* INPUT */}
@@ -286,7 +287,7 @@ export default function LandingPage() {
                   }}
                   placeholder="Opowiedz o swoim pomyśle..."
                   rows={1}
-                  className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
+                  className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-3 text-[16px] leading-6 outline-none placeholder:text-muted-foreground sm:text-sm"
                 />
 
                 <Button
