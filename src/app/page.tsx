@@ -28,6 +28,8 @@ export default function LandingPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [leadSent, setLeadSent] = useState(false);
+  const [leadEmail, setLeadEmail] = useState<string | null>(null);
+  const [leadPhone, setLeadPhone] = useState<string | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -120,8 +122,19 @@ export default function LandingPage() {
       const email = extractEmail(userMessage.content);
       const phone = extractPhone(userMessage.content);
 
-      if (email && !leadSent) {
-        await sendLead(finalMessages, email, phone ?? "");
+      if (email && !leadEmail) {
+        setLeadEmail(email);
+      }
+
+      if (phone && !leadPhone) {
+        setLeadPhone(phone);
+      }
+
+      const finalEmail = email || leadEmail;
+      const finalPhone = phone || leadPhone;
+
+      if (finalEmail && finalPhone && !leadSent) {
+        await sendLead(finalMessages, finalEmail, finalPhone);
       }
     } catch (error) {
       console.error(error);
