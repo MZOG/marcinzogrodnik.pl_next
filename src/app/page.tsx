@@ -198,15 +198,15 @@ export default function LandingPage() {
 
         <section className="flex flex-col justify-center px-6 py-8 lg:px-12 xl:px-20">
           <h1 className="max-w-xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-            Masz pomysł
+            Masz pomysł?
             <br />
-            na aplikację?
+            <span className="shimmer">Zbudujmy go.</span>
           </h1>
 
           {/* Description hidden on mobile */}
           <p className="mt-6 hidden max-w-lg text-lg leading-8 text-muted-foreground lg:block">
-            Opowiedz mi o nim. Przejdziemy przez pomysł, potrzeby i
-            najważniejsze funkcje, a na końcu zobaczymy, co warto zbudować.
+            Opowiedz mi, co chcesz stworzyć. Razem określimy zakres,
+            najważniejsze funkcje i najlepszy sposób na realizację.
           </p>
 
           <div className="mt-8 hidden items-center gap-6 text-sm text-muted-foreground lg:flex">
