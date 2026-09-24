@@ -22,16 +22,13 @@ export async function POST(req: Request) {
       .join("\n\n");
 
     const text = `
-🆕 NOWY LEAD
+Wpadł nowy lead 😎
 
 📧 Email:
 ${email || "Brak"}
-
 📱 Telefon:
 ${phone || "Brak"}
-
 💬 ROZMOWA
-
 ${conversation}
 `.trim();
 

@@ -1,0 +1,99 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { getAllPosts } from "@/lib/blog";
+
+const navigation = [
+  {
+    label: "Usługi",
+    href: "/#services",
+  },
+  {
+    label: "Proces",
+    href: "/#process",
+  },
+  {
+    label: "Opinie",
+    href: "/#testimonials",
+  },
+  {
+    label: "Blog",
+    href: "/blog",
+  },
+];
+
+export function Footer() {
+  const posts = getAllPosts().slice(0, 5);
+
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_1.5fr] lg:gap-20">
+          {/* LOGO */}
+          <div>
+            <Link href="/" aria-label="Marcin Zogrodnik">
+              <Image
+                src="/mz-logo.svg"
+                alt="Marcin Zogrodnik"
+                width={44}
+                height={44}
+              />
+            </Link>
+
+            <p className="mt-6 max-w-xs text-sm leading-6 text-muted-foreground">
+              Tworzę strony, aplikacje i narzędzia dopasowane do konkretnych
+              potrzeb.
+            </p>
+          </div>
+
+          {/* NAWIGACJA */}
+          <div>
+            <p className="mb-5 text-sm font-medium">Nawigacja</p>
+
+            <nav className="flex flex-col gap-3">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* ARTYKUŁY */}
+          <div>
+            <p className="mb-5 text-sm font-medium">Artykuły</p>
+
+            <div className="flex flex-col">
+              {posts.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group border-b border-border/50 py-3 first:pt-0 last:border-b-0"
+                >
+                  <div className="text-sm leading-5 transition-colors group-hover:text-muted-foreground">
+                    {post.title}
+                  </div>
+
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {new Date(post.date).toLocaleDateString("pl-PL")}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM */}
+        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Marcin Zogrodnik</span>
+
+          <span>Wszystkie prawa zastrzeżone.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
