@@ -27,7 +27,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="border-t">
+    <section className="border-t" id="testimonials">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
         <div className="max-w-2xl">
           <p className="mb-4 text-sm font-medium text-muted-foreground">

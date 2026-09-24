@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { getAllPosts } from "@/lib/blog";
+
+export default function BlogPage() {
+  const posts = getAllPosts();
+
+  return (
+    <main className="min-h-dvh bg-background">
+      <div className="mx-auto max-w-7xl px-6 py-32 lg:px-12">
+        <div className="mb-16 max-w-2xl">
+          <p className="mb-4 text-sm text-muted-foreground">Blog</p>
+
+          <h1 className="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
+            Wiedza, pomysły
+            <br />
+            <span className="text-muted-foreground">i doświadczenie.</span>
+          </h1>
+
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            Kilka rzeczy, które mogą pomóc Ci lepiej zaplanować i zrealizować
+            swój cyfrowy produkt.
+          </p>
+        </div>
+
+        <div className="border-t border-border">
+          {posts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="group block border-b border-border py-8 transition-colors hover:bg-muted/30 lg:py-10"
+            >
+              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div className="max-w-3xl">
+                  <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+                    {post.title}
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
+                    {post.description}
+                  </p>
+
+                  <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
+                    <span>{post.author}</span>
+                    <span className="text-border">·</span>
+                    <time dateTime={post.date}>
+                      {new Date(post.date).toLocaleDateString("pl-PL")}
+                    </time>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}

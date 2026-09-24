@@ -14,14 +14,19 @@ import {
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
 };
 
-export function Chat() {
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+type ChatProps = {
+  className?: string;
+};
+
+export function Chat({ className }: ChatProps) {
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -32,9 +37,13 @@ export function Chat() {
   const [leadPhone, setLeadPhone] = useState<string | null>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
+    const container = messagesContainerRef.current;
+
+    if (!container) return;
+
+    container.scrollTo({
+      top: container.scrollHeight,
       behavior: "smooth",
-      block: "end",
     });
   }, [messages, isTyping]);
 
@@ -191,11 +200,8 @@ export function Chat() {
   };
 
   return (
-    <section
-      id="chat"
-      className="flex min-h-0 items-center px-4 pb-4 sm:px-6 lg:px-8 lg:py-12"
-    >
-      <div className="flex h-[calc(100dvh-10rem)] w-full flex-col overflow-hidden rounded-xl border bg-card lg:h-180">
+    <section id="chat" className={cn(className)}>
+      <div className="flex h-[calc(100dvh-10rem)] w-full flex-col overflow-hidden rounded-xl border bg-card">
         {/* HEADER */}
         <div className="flex items-center gap-3 border-b px-5 py-4">
           <Avatar className="size-9">
@@ -215,7 +221,10 @@ export function Chat() {
         </div>
 
         {/* MESSAGES */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+        <div
+          ref={messagesContainerRef}
+          className="flex-1 overflow-y-auto px-4 py-6 sm:px-6"
+        >
           <BubbleGroup>
             {messages.map((message, index) => {
               const isUser = message.role === "user";
@@ -245,12 +254,10 @@ export function Chat() {
               <MarkerContent className="shimmer">Marcin pisze...</MarkerContent>
             </Marker>
           )}
-
-          <div ref={messagesEndRef} />
         </div>
 
         {/* INPUT */}
-        <div className="border-t p-3 sm:p-4">
+        <div className="border-t p-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();

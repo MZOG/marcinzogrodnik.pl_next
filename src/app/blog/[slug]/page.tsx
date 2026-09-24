@@ -1,0 +1,97 @@
+import { notFound } from "next/navigation";
+import { getAllPosts, getPostBySlug, markdownToHtml } from "@/lib/blog";
+import { Chat } from "@/components/chat";
+
+type Props = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
+
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({
+    slug: post.slug,
+  }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+
+  if (!post) {
+    return {};
+  }
+
+  return {
+    title: `${post.title} | Marcin Zogrodnik`,
+    description: post.description,
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const content = await markdownToHtml(post.content);
+
+  return (
+    <main className="min-h-dvh bg-background">
+      <article className="mx-auto max-w-3xl px-6 py-32">
+        <header>
+          <div className="flex flex-wrap items-center gap-2">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h1 className="mt-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+            {post.title}
+          </h1>
+
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            {post.description}
+          </p>
+
+          <div className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
+            <span>{post.author}</span>
+            <span className="text-border">·</span>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("pl-PL", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          </div>
+        </header>
+
+        <div
+          className="
+          typeset typeset-docs
+            prose prose-neutral mt-16 max-w-none
+            dark:prose-invert
+            prose-headings:tracking-[-0.02em]
+            prose-p:leading-8
+            prose-a:text-foreground
+            prose-a:underline
+            prose-strong:text-foreground
+          "
+          dangerouslySetInnerHTML={{ __html: content }}
+        />
+
+        <div className="mt-5 md:mt-10">
+          <Chat />
+        </div>
+      </article>
+    </main>
+  );
+}
