@@ -201,7 +201,7 @@ export function Chat({ className }: ChatProps) {
 
   return (
     <section id="chat" className={cn(className)}>
-      <div className="flex h-[calc(100dvh-10rem)] w-full flex-col overflow-hidden rounded-xl border bg-card">
+      <div className="flex h-[calc(75dvh-10rem)] w-full flex-col overflow-hidden rounded-xl shadow-xl border bg-card">
         {/* HEADER */}
         <div className="flex items-center gap-3 border-b px-5 py-4">
           <Avatar className="size-9">
