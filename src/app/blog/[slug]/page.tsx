@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <main className="min-h-dvh bg-background">
+    <main className="min-h-dvh">
       <article className="mx-auto max-w-3xl px-6 py-32">
         <header>
           <div className="flex flex-wrap items-center gap-2">

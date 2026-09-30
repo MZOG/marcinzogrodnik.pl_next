@@ -5,7 +5,7 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <main className="min-h-dvh bg-background">
+    <main className="min-h-dvh">
       <div className="mx-auto max-w-7xl px-6 py-32 lg:px-12">
         <div className="mb-16 max-w-2xl">
           <p className="mb-4 text-sm text-muted-foreground">Blog</p>

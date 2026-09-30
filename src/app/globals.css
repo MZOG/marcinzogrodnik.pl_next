@@ -123,7 +123,11 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+  }
+  body {
+    background-image: radial-gradient(circle, #C8C8C6 1px, transparent 1px);
+    background-size: 24px 24px;
   }
   html {
     @apply font-sans;
