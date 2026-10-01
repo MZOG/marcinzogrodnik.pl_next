@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                className="rounded-full bg-white border border-border px-3 py-1 text-xs text-muted-foreground"
               >
                 {tag}
               </span>

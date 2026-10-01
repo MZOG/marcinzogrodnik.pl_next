@@ -4,7 +4,7 @@ export function FinalCta() {
   return (
     <section className="border-t">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
-        <div className="rounded-3xl border bg-card px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="rounded-3xl border bg-black text-white px-6 py-16 text-center sm:px-12 sm:py-20">
           <p className="text-sm font-medium text-muted-foreground">
             Masz pomysł?
           </p>
@@ -20,7 +20,7 @@ export function FinalCta() {
 
           <a
             href="#chat"
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-80"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-black transition-opacity hover:opacity-80"
           >
             Opowiedz o swoim pomyśle
             <ArrowUp className="size-4" />

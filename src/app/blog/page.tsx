@@ -27,9 +27,9 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group block border-b border-border py-8 transition-colors hover:bg-muted/30 lg:py-10"
+              className="group bg-white/90 block border-b border-border py-8 transition-colors hover:bg-muted/10 lg:py-10 hover:backdrop-blur-sm"
             >
-              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center px-10 ">
                 <div className="max-w-3xl">
                   <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
                     {post.title}
@@ -52,7 +52,7 @@ export default function BlogPage() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                      className="rounded-full bg-white border border-border px-3 py-1 text-xs text-muted-foreground"
                     >
                       {tag}
                     </span>

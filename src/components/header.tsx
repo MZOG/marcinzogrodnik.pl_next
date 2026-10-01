@@ -83,7 +83,7 @@ export function Header() {
             </Link>
           ))}
 
-          <Button asChild>
+          <Button asChild className="rounded-full">
             <Link href="/#chat">Opowiedz o pomyśle</Link>
           </Button>
         </nav>

@@ -42,7 +42,10 @@ export function Process() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-3 lg:gap-8">
           {steps.map((step) => (
-            <div key={step.number} className="relative">
+            <div
+              key={step.number}
+              className="relative bg-white border p-5 rounded-xl"
+            >
               <span className="text-sm font-medium text-muted-foreground">
                 {step.number}
               </span>

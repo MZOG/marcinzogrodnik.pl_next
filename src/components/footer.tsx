@@ -26,7 +26,7 @@ export function Footer() {
   const posts = getAllPosts().slice(0, 5);
 
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border bg-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_1.5fr] lg:gap-20">
           {/* LOGO */}
