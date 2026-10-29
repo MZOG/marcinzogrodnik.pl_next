@@ -126,7 +126,7 @@
     @apply text-foreground;
   }
   body {
-    background-image: radial-gradient(circle, #C8C8C6 1px, transparent 1px);
+    background-image: radial-gradient(circle, #f4f4f4 1px, transparent 1px);
     background-size: 24px 24px;
   }
   html {
