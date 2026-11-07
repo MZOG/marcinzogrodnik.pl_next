@@ -5,6 +5,27 @@ import { Process } from "@/components/process";
 import { Testimonials } from "@/components/testimonials";
 import { FinalCta } from "@/components/final-cta";
 
+const siteUrl = "https://marcinzogrodnik.pl";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Marcin Zogrodnik",
+      inLanguage: "pl-PL",
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Marcin Zogrodnik",
+      url: siteUrl,
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main className="min-h-dvh">
@@ -16,6 +37,12 @@ export default function Home() {
       <Process />
       <Testimonials />
       <FinalCta />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

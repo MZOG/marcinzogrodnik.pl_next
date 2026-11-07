@@ -11,8 +11,11 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Tworzenie stron, aplikacji i narzędzi na zamówienie | Marcin Zogrodnik",
+  metadataBase: new URL("https://marcinzogrodnik.pl"),
+  title: {
+    default: "Tworzenie stron i aplikacji na zamówienie | Marcin Zogrodnik",
+    template: "%s | Marcin Zogrodnik",
+  },
   description:
     "Masz pomysł na stronę, aplikację, narzędzie lub automatyzację? Opowiedz mi o nim. Pomogę przełożyć pomysł na konkretne rozwiązanie i przygotuję wstępną ofertę.",
 
@@ -37,15 +40,20 @@ export const metadata: Metadata = {
 
   creator: "Marcin Zogrodnik",
 
+  alternates: {
+    canonical: "/",
+  },
+
   robots: {
     index: true,
     follow: true,
   },
 
   openGraph: {
-    title: "Masz pomysł? Zbudujmy go.",
+    url: "https://marcinzogrodnik.pl",
+    title: "Tworzenie stron i aplikacji na zamówienie | Marcin Zogrodnik",
     description:
-      "Opowiedz mi o swoim pomyśle. Pomogę przełożyć go na konkretne rozwiązanie i przygotuję wstępną ofertę.",
+      "Tworzę strony internetowe, aplikacje webowe i narzędzia na zamówienie. Opowiedz mi o swoim pomyśle, a wspólnie określimy najlepsze rozwiązanie.",
     type: "website",
     locale: "pl_PL",
     siteName: "Marcin Zogrodnik",
@@ -53,9 +61,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Masz pomysł? Zbudujmy go.",
+    title: "Tworzenie stron i aplikacji na zamówienie | Marcin Zogrodnik",
     description:
-      "Opowiedz mi o swoim pomyśle. Pomogę przełożyć go na konkretne rozwiązanie i przygotuję wstępną ofertę.",
+      "Tworzę strony internetowe, aplikacje webowe i narzędzia na zamówienie.",
   },
 };
 
