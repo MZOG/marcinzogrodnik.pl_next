@@ -49,7 +49,7 @@ export function Testimonials() {
               key={testimonial.name}
               className="flex flex-col rounded-2xl border bg-card p-7"
             >
-              <blockquote className="flex-1 text-[15px] leading-7 text-muted-foreground">
+              <blockquote className="flex-1 bg-transparent py-0 text-[15px] leading-7 text-muted-foreground">
                 “{testimonial.quote}”
               </blockquote>
 
