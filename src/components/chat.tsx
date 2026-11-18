@@ -36,6 +36,18 @@ export function Chat({ className }: ChatProps) {
   const [leadEmail, setLeadEmail] = useState<string | null>(null);
   const [leadPhone, setLeadPhone] = useState<string | null>(null);
 
+  const [introDone, setIntroDone] = useState(false);
+
+  const suggestions = [
+    "Aplikacja dla mojej firmy",
+    "Własny SaaS / startup",
+    "Panel dla klientów",
+    "Nie wiem jeszcze, chcę się poradzić",
+  ];
+
+  const showSuggestions =
+  introDone && !messages.some((m) => m.role === "user");
+
   useEffect(() => {
     const container = messagesContainerRef.current;
 
@@ -45,13 +57,12 @@ export function Chat({ className }: ChatProps) {
       top: container.scrollHeight,
       behavior: "smooth",
     });
-  }, [messages, isTyping]);
+  }, [messages, isTyping, introDone]);
 
   useEffect(() => {
     const initialMessages = [
       "Cześć 👋",
-      "Co chciałbyś stworzyć?",
-      "Nie musisz znać się na technologii. Opowiedz mi po prostu o swoim pomyśle.",
+      "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
     ];
 
     let cancelled = false;
@@ -76,8 +87,10 @@ export function Chat({ className }: ChatProps) {
 
         setIsTyping(false);
 
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        await new Promise((resolve) => setTimeout(resolve, 300));
       }
+
+      if (!cancelled) setIntroDone(true);
     };
 
     run();
@@ -87,15 +100,17 @@ export function Chat({ className }: ChatProps) {
     };
   }, []);
 
-  const sendMessage = async () => {
-    if (!input.trim() || isTyping) return;
+  const sendMessage = async (text?: string) => {
+  const content = (text ?? input).trim();
 
-    const userMessage: ChatMessage = {
-      role: "user",
-      content: input.trim(),
-    };
+  if (!content || isTyping) return;
 
-    const updatedMessages = [...messages, userMessage];
+  const userMessage: ChatMessage = {
+    role: "user",
+    content,
+  };
+
+  const updatedMessages = [...messages, userMessage];
 
     setMessages(updatedMessages);
     setInput("");
@@ -254,6 +269,23 @@ export function Chat({ className }: ChatProps) {
               <MarkerContent className="shimmer">Marcin pisze...</MarkerContent>
             </Marker>
           )}
+
+          {showSuggestions && (
+  <div className="mt-4 flex flex-wrap gap-2 pl-10 animate-in fade-in slide-in-from-bottom-1">
+    {suggestions.map((suggestion) => (
+      <Button
+        key={suggestion}
+        type="button"
+        variant="outline"
+        size="sm"
+        className="rounded-full"
+        onClick={() => sendMessage(suggestion)}
+      >
+        {suggestion}
+      </Button>
+    ))}
+  </div>
+)}
         </div>
 
         {/* INPUT */}
