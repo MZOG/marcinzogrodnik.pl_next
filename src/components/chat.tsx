@@ -23,9 +23,27 @@ type ChatMessage = {
 
 type ChatProps = {
   className?: string;
+  introMessages?: string[];
+  suggestions?: string[];
 };
 
-export function Chat({ className }: ChatProps) {
+const DEFAULT_INTRO = [
+  "Cześć 👋",
+  "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
+];
+
+const DEFAULT_SUGGESTIONS = [
+  "Aplikacja dla mojej firmy",
+  "Własny SaaS / startup",
+  "Panel dla klientów",
+  "Nie wiem jeszcze, chcę się poradzić",
+];
+
+export function Chat({
+  className,
+  introMessages = DEFAULT_INTRO,
+  suggestions = DEFAULT_SUGGESTIONS,
+}: ChatProps) {
   const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   const [input, setInput] = useState("");
@@ -37,13 +55,6 @@ export function Chat({ className }: ChatProps) {
   const [leadPhone, setLeadPhone] = useState<string | null>(null);
 
   const [introDone, setIntroDone] = useState(false);
-
-  const suggestions = [
-    "Aplikacja dla mojej firmy",
-    "Własny SaaS / startup",
-    "Panel dla klientów",
-    "Nie wiem jeszcze, chcę się poradzić",
-  ];
 
   const showSuggestions =
   introDone && !messages.some((m) => m.role === "user");
@@ -60,10 +71,7 @@ export function Chat({ className }: ChatProps) {
   }, [messages, isTyping, introDone]);
 
   useEffect(() => {
-    const initialMessages = [
-      "Cześć 👋",
-      "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
-    ];
+    const initialMessages = introMessages;
 
     let cancelled = false;
 
@@ -98,6 +106,8 @@ export function Chat({ className }: ChatProps) {
     return () => {
       cancelled = true;
     };
+    // Intro odtwarzamy tylko raz, przy pierwszym renderze.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const sendMessage = async (text?: string) => {

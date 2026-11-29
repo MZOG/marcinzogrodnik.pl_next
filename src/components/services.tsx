@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Bot, Boxes, Code2, Globe, Layers3 } from "lucide-react";
 
 const services = [
@@ -7,6 +8,7 @@ const services = [
     description:
       "Nowoczesne strony firmowe, strony usługowe i landing page nastawione na dobry design, szybkość i pozyskiwanie klientów.",
     icon: Globe,
+    href: "/strony-internetowe",
   },
   {
     number: "02",
@@ -55,7 +57,7 @@ export function Services() {
           </p>
 
           <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-            Nie tylko aplikacje.
+            Strony internetowe, aplikacje i automatyzacje.
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-muted-foreground">
@@ -89,6 +91,16 @@ export function Services() {
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {service.description}
                 </p>
+
+                {"href" in service && service.href && (
+                  <Link
+                    href={service.href}
+                    className="mt-5 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
+                  >
+                    Tworzenie stron internetowych
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                )}
               </div>
             );
           })}

@@ -17,6 +17,10 @@ const navigation = [
     href: "/#services",
   },
   {
+    label: "Strony internetowe",
+    href: "/strony-internetowe",
+  },
+  {
     label: "Proces",
     href: "/#process",
   },

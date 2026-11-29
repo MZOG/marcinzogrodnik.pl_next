@@ -11,6 +11,7 @@ export type BlogPost = {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   author: string;
   tags: string[];
   content: string;
@@ -37,6 +38,7 @@ export function getAllPosts(): BlogPost[] {
         title: data.title,
         description: data.description,
         date: data.date,
+        updated: data.updated,
         author: data.author,
         tags: data.tags ?? [],
         content,
@@ -60,10 +62,23 @@ export function getPostBySlug(slug: string): BlogPost | null {
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: data.updated,
     author: data.author,
     tags: data.tags ?? [],
     content,
   };
+}
+
+export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
+  return getAllPosts()
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      post: p,
+      score: p.tags.filter((tag) => post.tags.includes(tag)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ post }) => post);
 }
 
 export async function markdownToHtml(markdown: string) {

@@ -2,6 +2,7 @@
 title: "Ile trwa stworzenie strony internetowej?"
 description: "Od czego zależy czas stworzenia strony internetowej? Sprawdź, ile może potrwać prosta strona, projekt indywidualny i bardziej rozbudowana witryna."
 date: "2026-09-25"
+updated: "2026-11-29"
 author: "Marcin Zogrodnik"
 tags:
   - Strony internetowe
@@ -58,7 +59,7 @@ Next.js dobrze sprawdza się również wtedy, gdy strona może być w przyszło�
 
 Nie oznacza to jednak, że każdą stronę warto budować w Next.js. Jeżeli potrzebujesz prostej strony firmowej i zależy Ci przede wszystkim na łatwej edycji treści, WordPress może być wystarczający.
 
-Dlatego technologię najlepiej dobrać dopiero wtedy, kiedy wiadomo, czego naprawdę potrzebujesz.
+Dlatego technologię najlepiej dobrać dopiero wtedy, kiedy wiadomo, czego naprawdę potrzebujesz. Dokładniejsze porównanie znajdziesz w artykule [WordPress czy Next.js - co wybrać](/blog/wordpress-czy-next-js).
 
 ## Ile czasu może zająć stworzenie strony?
 
@@ -80,7 +81,7 @@ Taki projekt będzie więc trwał dłużej niż strona oparta na gotowym szablon
 
 Jeżeli strona ma posiadać rozbudowane formularze, integracje z innymi systemami, panel administracyjny albo niestandardową logikę, czas pracy może być jeszcze większy.
 
-W takim przypadku tak naprawdę nie tworzymy już tylko strony. Tworzymy małą aplikację internetową.
+W takim przypadku tak naprawdę nie tworzymy już tylko strony. Tworzymy małą aplikację internetową. Zakres prac wpływa oczywiście nie tylko na czas, ale też na to, [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa).
 
 ## Co może najbardziej wydłużyć projekt?
 
@@ -126,4 +127,4 @@ Dlatego zamiast pytać tylko „ile trwa stworzenie strony?”, lepiej najpierw 
 
 Masz pomysł na stronę, ale nie wiesz jeszcze, jak ją zbudować?
 
-Opowiedz mi, czego potrzebujesz. Pomogę dobrać odpowiednie rozwiązanie i określić, co będzie potrzebne do stworzenia strony.
+Opowiedz mi, czego potrzebujesz. Pomogę dobrać odpowiednie rozwiązanie i określić, co będzie potrzebne do stworzenia strony. Szczegóły współpracy znajdziesz na stronie [tworzenie stron internetowych](/strony-internetowe).

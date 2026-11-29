@@ -22,6 +22,42 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: "Marcin Zogrodnik",
       url: siteUrl,
+      jobTitle: "Front-End Developer",
+      knowsAbout: [
+        "Tworzenie stron internetowych",
+        "Next.js",
+        "React",
+        "WordPress",
+        "Aplikacje webowe",
+        "SEO techniczne",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: "Marcin Zogrodnik - tworzenie stron internetowych i aplikacji",
+      url: siteUrl,
+      founder: { "@id": `${siteUrl}/#person` },
+      areaServed: { "@type": "Country", name: "Polska" },
+      inLanguage: "pl-PL",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Usługi",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Tworzenie stron internetowych",
+              url: `${siteUrl}/strony-internetowe`,
+            },
+          },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing page" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Aplikacje webowe na zamówienie" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Automatyzacje i integracje" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "MVP dla startupów" } },
+        ],
+      },
     },
   ],
 };

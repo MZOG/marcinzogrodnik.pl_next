@@ -1,7 +1,13 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getAllPosts, getPostBySlug, markdownToHtml } from "@/lib/blog";
+import {
+  getAllPosts,
+  getPostBySlug,
+  getRelatedPosts,
+  markdownToHtml,
+} from "@/lib/blog";
 
 import { Chat } from "@/components/chat";
 
@@ -30,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/blog/${post.slug}`;
 
   return {
-    title: post.title,
+    // Długie tytuły bez dopisku "| Marcin Zogrodnik", żeby Google ich nie ucinał.
+    title: post.title.length > 45 ? { absolute: post.title } : post.title,
     description: post.description,
     keywords: post.tags,
     authors: [
@@ -56,6 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Marcin Zogrodnik",
       locale: "pl_PL",
       publishedTime: new Date(post.date).toISOString(),
+      modifiedTime: new Date(post.updated ?? post.date).toISOString(),
       authors: [post.author],
       tags: post.tags,
     },
@@ -80,6 +88,17 @@ export default async function BlogPostPage({ params }: Props) {
   const content = await markdownToHtml(post.content);
 
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const related = getRelatedPosts(post);
+
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,14 +111,17 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
+    inLanguage: "pl-PL",
     author: {
       "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
       name: post.author,
       url: SITE_URL,
     },
     publisher: {
       "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
       name: "Marcin Zogrodnik",
       url: SITE_URL,
     },
@@ -111,6 +133,19 @@ export default async function BlogPostPage({ params }: Props) {
     <main className="min-h-dvh">
       <article className="mx-auto max-w-3xl px-6 py-32">
         <header>
+          <nav
+            aria-label="Okruszki"
+            className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+          >
+            <Link href="/" className="hover:text-foreground">
+              Strona główna
+            </Link>
+            <span className="text-border">/</span>
+            <Link href="/blog" className="hover:text-foreground">
+              Blog
+            </Link>
+          </nav>
+
           <div className="flex flex-wrap items-center gap-2">
             {post.tags.map((tag) => (
               <span
@@ -142,6 +177,22 @@ export default async function BlogPostPage({ params }: Props) {
                 year: "numeric",
               })}
             </time>
+
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span className="text-border">·</span>
+                <span>
+                  aktualizacja:{" "}
+                  <time dateTime={post.updated}>
+                    {new Date(post.updated).toLocaleDateString("pl-PL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                </span>
+              </>
+            )}
           </div>
         </header>
 
@@ -159,15 +210,73 @@ export default async function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: content }}
         />
 
+        <aside className="mt-16 rounded-2xl border bg-white p-7">
+          <p className="text-sm font-medium text-muted-foreground">
+            Potrzebujesz strony dla swojej firmy?
+          </p>
+          <p className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
+            Zaprojektuję i zakoduję ją dla Ciebie.
+          </p>
+          <p className="mt-3 leading-7 text-muted-foreground">
+            Szybka, przygotowana pod Google i nastawiona na pozyskiwanie
+            klientów. Bezpośredni kontakt z programistą, bez pośredników.
+          </p>
+          <Link
+            href="/strony-internetowe"
+            className="mt-5 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
+          >
+            Tworzenie stron internetowych
+          </Link>
+        </aside>
+
         <div className="mt-5 md:mt-10">
-          <Chat />
+          <Chat
+            introMessages={[
+              "Cześć 👋",
+              "Planujesz nową stronę albo aplikację? Opowiedz, czego potrzebujesz.",
+            ]}
+            suggestions={[
+              "Strona internetowa dla firmy",
+              "Landing page",
+              "Aplikacja webowa",
+              "Nie wiem jeszcze, chcę się poradzić",
+            ]}
+          />
         </div>
+
+        {related.length > 0 && (
+          <section className="mt-20 border-t pt-10">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
+              Przeczytaj również
+            </h2>
+            <div className="mt-6 grid gap-4">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/blog/${item.slug}`}
+                  className="rounded-xl border bg-white p-5 transition-colors hover:bg-muted/20"
+                >
+                  <h3 className="font-medium">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {item.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c"),
         }}
       />
     </main>
