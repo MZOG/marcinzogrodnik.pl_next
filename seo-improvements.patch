@@ -1,0 +1,1504 @@
+From b0df2eb0cffc173e8d472e8c4bb7f70b9ec15ec7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 01:44:55 +0100
+Subject: [PATCH] =?UTF-8?q?SEO:=20podstrona=20/strony-internetowe,=20H1=20?=
+ =?UTF-8?q?z=20fraz=C4=85,=20schema,=20linkowanie=20wewn=C4=99trzne,=204?=
+ =?UTF-8?q?=20nowe=20wpisy?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012RwUTBAbdw4BXdkXRwqu7p
+---
+ src/app/blog/[slug]/page.tsx                  | 117 ++++-
+ src/app/page.tsx                              |  36 ++
+ src/app/sitemap.ts                            |  18 +-
+ src/app/strony-internetowe/page.tsx           | 411 ++++++++++++++++++
+ src/components/chat.tsx                       |  34 +-
+ src/components/footer.tsx                     |   4 +
+ src/components/header.tsx                     |   4 +
+ src/components/hero.tsx                       |  16 +-
+ src/components/services.tsx                   |  14 +-
+ ...winna-zawierac-dobra-strona-internetowa.md |   7 +-
+ .../blog/ile-kosztuje-strona-internetowa.md   |  11 +-
+ ...ile-trwa-stworzenie-strony-internetowej.md |   7 +-
+ ...ak-wybrac-wykonawce-strony-internetowej.md | 114 +++++
+ src/content/blog/strona-internetowa-a-seo.md  | 115 +++++
+ .../blog/strona-internetowa-dla-psychologa.md | 102 +++++
+ src/content/blog/wordpress-czy-next-js.md     |  86 ++++
+ src/lib/blog.ts                               |  15 +
+ 17 files changed, 1080 insertions(+), 31 deletions(-)
+ create mode 100644 src/app/strony-internetowe/page.tsx
+ create mode 100644 src/content/blog/jak-wybrac-wykonawce-strony-internetowej.md
+ create mode 100644 src/content/blog/strona-internetowa-a-seo.md
+ create mode 100644 src/content/blog/strona-internetowa-dla-psychologa.md
+ create mode 100644 src/content/blog/wordpress-czy-next-js.md
+
+diff --git a/src/app/blog/[slug]/page.tsx b/src/app/blog/[slug]/page.tsx
+index 64f56d0..37c24d8 100644
+--- a/src/app/blog/[slug]/page.tsx
++++ b/src/app/blog/[slug]/page.tsx
+@@ -1,7 +1,13 @@
++import Link from "next/link";
+ import type { Metadata } from "next";
+ import { notFound } from "next/navigation";
+ 
+-import { getAllPosts, getPostBySlug, markdownToHtml } from "@/lib/blog";
++import {
++  getAllPosts,
++  getPostBySlug,
++  getRelatedPosts,
++  markdownToHtml,
++} from "@/lib/blog";
+ 
+ import { Chat } from "@/components/chat";
+ 
+@@ -30,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+   const url = `${SITE_URL}/blog/${post.slug}`;
+ 
+   return {
+-    title: post.title,
++    // Długie tytuły bez dopisku "| Marcin Zogrodnik", żeby Google ich nie ucinał.
++    title: post.title.length > 45 ? { absolute: post.title } : post.title,
+     description: post.description,
+     keywords: post.tags,
+     authors: [
+@@ -56,6 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+       siteName: "Marcin Zogrodnik",
+       locale: "pl_PL",
+       publishedTime: new Date(post.date).toISOString(),
++      modifiedTime: new Date(post.updated ?? post.date).toISOString(),
+       authors: [post.author],
+       tags: post.tags,
+     },
+@@ -80,6 +88,17 @@ export default async function BlogPostPage({ params }: Props) {
+   const content = await markdownToHtml(post.content);
+ 
+   const url = `${SITE_URL}/blog/${post.slug}`;
++  const related = getRelatedPosts(post);
++
++  const breadcrumbs = {
++    "@context": "https://schema.org",
++    "@type": "BreadcrumbList",
++    itemListElement: [
++      { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
++      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
++      { "@type": "ListItem", position: 3, name: post.title, item: url },
++    ],
++  };
+ 
+   const jsonLd = {
+     "@context": "https://schema.org",
+@@ -92,14 +111,17 @@ export default async function BlogPostPage({ params }: Props) {
+     headline: post.title,
+     description: post.description,
+     datePublished: post.date,
+-    dateModified: post.date,
++    dateModified: post.updated ?? post.date,
++    inLanguage: "pl-PL",
+     author: {
+       "@type": "Person",
++      "@id": `${SITE_URL}/#person`,
+       name: post.author,
+       url: SITE_URL,
+     },
+     publisher: {
+       "@type": "Person",
++      "@id": `${SITE_URL}/#person`,
+       name: "Marcin Zogrodnik",
+       url: SITE_URL,
+     },
+@@ -111,6 +133,19 @@ export default async function BlogPostPage({ params }: Props) {
+     <main className="min-h-dvh">
+       <article className="mx-auto max-w-3xl px-6 py-32">
+         <header>
++          <nav
++            aria-label="Okruszki"
++            className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
++          >
++            <Link href="/" className="hover:text-foreground">
++              Strona główna
++            </Link>
++            <span className="text-border">/</span>
++            <Link href="/blog" className="hover:text-foreground">
++              Blog
++            </Link>
++          </nav>
++
+           <div className="flex flex-wrap items-center gap-2">
+             {post.tags.map((tag) => (
+               <span
+@@ -142,6 +177,22 @@ export default async function BlogPostPage({ params }: Props) {
+                 year: "numeric",
+               })}
+             </time>
++
++            {post.updated && post.updated !== post.date && (
++              <>
++                <span className="text-border">·</span>
++                <span>
++                  aktualizacja:{" "}
++                  <time dateTime={post.updated}>
++                    {new Date(post.updated).toLocaleDateString("pl-PL", {
++                      day: "numeric",
++                      month: "long",
++                      year: "numeric",
++                    })}
++                  </time>
++                </span>
++              </>
++            )}
+           </div>
+         </header>
+ 
+@@ -159,9 +210,61 @@ export default async function BlogPostPage({ params }: Props) {
+           dangerouslySetInnerHTML={{ __html: content }}
+         />
+ 
++        <aside className="mt-16 rounded-2xl border bg-white p-7">
++          <p className="text-sm font-medium text-muted-foreground">
++            Potrzebujesz strony dla swojej firmy?
++          </p>
++          <p className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
++            Zaprojektuję i zakoduję ją dla Ciebie.
++          </p>
++          <p className="mt-3 leading-7 text-muted-foreground">
++            Szybka, przygotowana pod Google i nastawiona na pozyskiwanie
++            klientów. Bezpośredni kontakt z programistą, bez pośredników.
++          </p>
++          <Link
++            href="/strony-internetowe"
++            className="mt-5 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
++          >
++            Tworzenie stron internetowych
++          </Link>
++        </aside>
++
+         <div className="mt-5 md:mt-10">
+-          <Chat />
++          <Chat
++            introMessages={[
++              "Cześć 👋",
++              "Planujesz nową stronę albo aplikację? Opowiedz, czego potrzebujesz.",
++            ]}
++            suggestions={[
++              "Strona internetowa dla firmy",
++              "Landing page",
++              "Aplikacja webowa",
++              "Nie wiem jeszcze, chcę się poradzić",
++            ]}
++          />
+         </div>
++
++        {related.length > 0 && (
++          <section className="mt-20 border-t pt-10">
++            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
++              Przeczytaj również
++            </h2>
++            <div className="mt-6 grid gap-4">
++              {related.map((item) => (
++                <Link
++                  key={item.slug}
++                  href={`/blog/${item.slug}`}
++                  className="rounded-xl border bg-white p-5 transition-colors hover:bg-muted/20"
++                >
++                  <h3 className="font-medium">{item.title}</h3>
++                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
++                    {item.description}
++                  </p>
++                </Link>
++              ))}
++            </div>
++          </section>
++        )}
+       </article>
+ 
+       <script
+@@ -170,6 +273,12 @@ export default async function BlogPostPage({ params }: Props) {
+           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+         }}
+       />
++      <script
++        type="application/ld+json"
++        dangerouslySetInnerHTML={{
++          __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c"),
++        }}
++      />
+     </main>
+   );
+ }
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index d4561ad..25af779 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -22,6 +22,42 @@ const jsonLd = {
+       "@id": `${siteUrl}/#person`,
+       name: "Marcin Zogrodnik",
+       url: siteUrl,
++      jobTitle: "Front-End Developer",
++      knowsAbout: [
++        "Tworzenie stron internetowych",
++        "Next.js",
++        "React",
++        "WordPress",
++        "Aplikacje webowe",
++        "SEO techniczne",
++      ],
++    },
++    {
++      "@type": "ProfessionalService",
++      "@id": `${siteUrl}/#service`,
++      name: "Marcin Zogrodnik - tworzenie stron internetowych i aplikacji",
++      url: siteUrl,
++      founder: { "@id": `${siteUrl}/#person` },
++      areaServed: { "@type": "Country", name: "Polska" },
++      inLanguage: "pl-PL",
++      hasOfferCatalog: {
++        "@type": "OfferCatalog",
++        name: "Usługi",
++        itemListElement: [
++          {
++            "@type": "Offer",
++            itemOffered: {
++              "@type": "Service",
++              name: "Tworzenie stron internetowych",
++              url: `${siteUrl}/strony-internetowe`,
++            },
++          },
++          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing page" } },
++          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Aplikacje webowe na zamówienie" } },
++          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Automatyzacje i integracje" } },
++          { "@type": "Offer", itemOffered: { "@type": "Service", name: "MVP dla startupów" } },
++        ],
++      },
+     },
+   ],
+ };
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+index b72fbbb..31af2a9 100644
+--- a/src/app/sitemap.ts
++++ b/src/app/sitemap.ts
+@@ -7,15 +7,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
+   const posts = getAllPosts();
+   const blogPosts = posts.map((post) => ({
+     url: `${BASE_URL}/blog/${post.slug}`,
+-    lastModified: new Date(post.date),
++    lastModified: new Date(post.updated ?? post.date),
++    changeFrequency: "monthly" as const,
++    priority: 0.7,
+   }));
+ 
++  const latestPost = posts[0]
++    ? new Date(posts[0].updated ?? posts[0].date)
++    : undefined;
++
+   return [
+     {
+       url: BASE_URL,
++      changeFrequency: "monthly",
++      priority: 1,
++    },
++    {
++      url: `${BASE_URL}/strony-internetowe`,
++      changeFrequency: "monthly",
++      priority: 0.9,
+     },
+     {
+       url: `${BASE_URL}/blog`,
++      lastModified: latestPost,
++      changeFrequency: "weekly",
++      priority: 0.8,
+     },
+     ...blogPosts,
+   ];
+diff --git a/src/app/strony-internetowe/page.tsx b/src/app/strony-internetowe/page.tsx
+new file mode 100644
+index 0000000..008b89e
+--- /dev/null
++++ b/src/app/strony-internetowe/page.tsx
+@@ -0,0 +1,411 @@
++import Link from "next/link";
++import type { Metadata } from "next";
++import { ArrowUpRight, Check } from "lucide-react";
++
++import { Chat } from "@/components/chat";
++import { getAllPosts } from "@/lib/blog";
++
++const SITE_URL = "https://marcinzogrodnik.pl";
++const PAGE_URL = `${SITE_URL}/strony-internetowe`;
++
++const title = "Tworzenie stron internetowych dla firm";
++const description =
++  "Szybkie, nowoczesne strony internetowe dla firm i specjalistów. Indywidualny projekt, Next.js lub WordPress, przygotowanie pod SEO i bezpośredni kontakt z programistą.";
++
++export const metadata: Metadata = {
++  title,
++  description,
++  alternates: { canonical: "/strony-internetowe" },
++  openGraph: {
++    title: `${title} | Marcin Zogrodnik`,
++    description,
++    url: "/strony-internetowe",
++    type: "website",
++    locale: "pl_PL",
++    siteName: "Marcin Zogrodnik",
++  },
++};
++
++const included = [
++  "Indywidualny projekt dopasowany do Twojej marki i klientów",
++  "Pełna responsywność - telefon, tablet i komputer",
++  "Szybkie ładowanie i dobre wyniki Core Web Vitals",
++  "Podstawowe SEO: struktura nagłówków, meta tagi, mapa strony, dane strukturalne",
++  "Formularz kontaktowy lub inne sposoby zbierania zapytań",
++  "Podłączenie domeny, certyfikat SSL i wdrożenie",
++  "Podpięcie Google Search Console i analityki",
++  "Wsparcie po starcie strony",
++];
++
++const types = [
++  {
++    title: "Strona firmowa",
++    description:
++      "Klasyczna strona z podstronami usług, informacjami o firmie, realizacjami i kontaktem. Dobry wybór, gdy chcesz pozyskiwać klientów z Google na kilka różnych usług.",
++  },
++  {
++    title: "Landing page",
++    description:
++      "Jedna strona skupiona na jednej ofercie i jednym działaniu - telefonie, zapisie albo zapytaniu. Sprawdza się przy kampaniach reklamowych i nowych usługach.",
++  },
++  {
++    title: "Strona dla specjalisty",
++    description:
++      "Strona dla psychologa, trenera, doradcy czy kancelarii. Buduje zaufanie, przedstawia ofertę i ułatwia umówienie pierwszej wizyty.",
++  },
++  {
++    title: "Strona z funkcjami",
++    description:
++      "Rezerwacje, kalkulatory, panel klienta, integracje z CRM. Gdy strona ma nie tylko informować, ale też wykonywać konkretną pracę.",
++  },
++];
++
++const steps = [
++  {
++    title: "Rozmowa i zakres",
++    description:
++      "Opowiadasz o firmie, klientach i celu strony. Ustalamy podstrony, funkcje i termin.",
++  },
++  {
++    title: "Projekt",
++    description:
++      "Przygotowuję projekt graficzny. Wprowadzamy poprawki, zanim zacznę kodować.",
++  },
++  {
++    title: "Wdrożenie",
++    description:
++      "Koduję stronę, dbam o szybkość i SEO, uzupełniamy treści i testujemy na różnych urządzeniach.",
++  },
++  {
++    title: "Start i wsparcie",
++    description:
++      "Strona trafia pod Twoją domenę i do Google. Po starcie pomagam w zmianach i rozwoju.",
++  },
++];
++
++const faq = [
++  {
++    question: "Ile kosztuje stworzenie strony internetowej?",
++    answer:
++      "Cena zależy od liczby podstron, indywidualnego projektu i dodatkowych funkcji. Prosty landing page kosztuje mniej niż rozbudowana strona firmowa z integracjami. Opisz swój projekt w czacie, a przygotuję wstępną wycenę.",
++  },
++  {
++    question: "Ile trwa wykonanie strony?",
++    answer:
++      "Prosta strona z gotowymi treściami może powstać szybko. Strona z indywidualnym projektem i większą liczbą podstron wymaga więcej czasu, bo dochodzi etap projektowania. Najczęściej na termin najbardziej wpływa przygotowanie treści i zdjęć. Konkretny termin podaję po ustaleniu zakresu.",
++  },
++  {
++    question: "WordPress czy Next.js - na czym zrobisz moją stronę?",
++    answer:
++      "Pracuję w obu technologiach. WordPress sprawdza się, gdy chcesz samodzielnie i często edytować treści. Next.js daje najwyższą szybkość, bezpieczeństwo i elastyczność. Dobieram technologię do Twoich potrzeb, a nie odwrotnie.",
++  },
++  {
++    question: "Czy strona będzie przygotowana pod Google?",
++    answer:
++      "Tak. Każda strona ma poprawną strukturę nagłówków, meta tagi, mapę strony, dane strukturalne i jest zoptymalizowana pod szybkość. To fundament, na którym możesz budować widoczność w Google.",
++  },
++  {
++    question: "Czy będę mógł sam edytować treści?",
++    answer:
++      "Tak, jeśli tego potrzebujesz. Mogę podpiąć prosty panel do edycji tekstów, zdjęć i wpisów na blogu.",
++  },
++  {
++    question: "Czy pomagasz po uruchomieniu strony?",
++    answer:
++      "Tak. Po starcie strony pomagam w poprawkach, aktualizacjach i dalszym rozwoju. Masz bezpośredni kontakt ze mną, bez pośredników.",
++  },
++];
++
++const jsonLd = {
++  "@context": "https://schema.org",
++  "@graph": [
++    {
++      "@type": "Service",
++      "@id": `${PAGE_URL}#service`,
++      name: "Tworzenie stron internetowych",
++      serviceType: "Tworzenie stron internetowych",
++      description,
++      url: PAGE_URL,
++      provider: { "@id": `${SITE_URL}/#person` },
++      areaServed: { "@type": "Country", name: "Polska" },
++    },
++    {
++      "@type": "FAQPage",
++      "@id": `${PAGE_URL}#faq`,
++      mainEntity: faq.map((item) => ({
++        "@type": "Question",
++        name: item.question,
++        acceptedAnswer: { "@type": "Answer", text: item.answer },
++      })),
++    },
++    {
++      "@type": "BreadcrumbList",
++      itemListElement: [
++        { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
++        { "@type": "ListItem", position: 2, name: "Strony internetowe", item: PAGE_URL },
++      ],
++    },
++  ],
++};
++
++export default function WebsitesPage() {
++  const posts = getAllPosts().slice(0, 4);
++
++  return (
++    <main className="min-h-dvh">
++      {/* HERO */}
++      <section className="mx-auto max-w-7xl px-6 pt-32 pb-24 lg:px-12 xl:px-20">
++        <p className="mb-4 text-sm font-medium text-muted-foreground">
++          Strony internetowe
++        </p>
++
++        <h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
++          Tworzenie stron internetowych, które pracują na Twoją firmę.
++        </h1>
++
++        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
++          Projektuję i koduję szybkie strony internetowe dla firm, specjalistów
++          i usługodawców. Bez szablonowego wyglądu, bez pośredników - pracujesz
++          bezpośrednio z programistą z ponad 9-letnim doświadczeniem.
++        </p>
++
++        <div className="mt-8 flex flex-wrap gap-3">
++          <a
++            href="#chat"
++            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
++          >
++            Wyceń swoją stronę
++          </a>
++          <Link
++            href="/#testimonials"
++            className="inline-flex h-11 items-center gap-2 rounded-full border px-6 text-sm font-medium transition-colors hover:bg-muted/40"
++          >
++            Zobacz opinie klientów
++          </Link>
++        </div>
++      </section>
++
++      {/* CO DOSTAJESZ */}
++      <section className="border-t">
++        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:px-12 xl:px-20">
++          <div>
++            <p className="mb-4 text-sm font-medium text-muted-foreground">
++              Co dostajesz
++            </p>
++            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++              Strona gotowa do pozyskiwania klientów.
++            </h2>
++            <p className="mt-6 text-lg leading-8 text-muted-foreground">
++              Ładna strona to za mało. Dobra strona firmowa szybko się ładuje,
++              jasno komunikuje ofertę i prowadzi odwiedzającego do kontaktu.
++              Więcej o tym piszę w artykule{" "}
++              <Link
++                href="/blog/co-powinna-zawierac-dobra-strona-internetowa"
++                className="text-foreground underline underline-offset-4"
++              >
++                co powinna zawierać dobra strona internetowa
++              </Link>
++              .
++            </p>
++          </div>
++
++          <ul className="grid gap-3">
++            {included.map((item) => (
++              <li
++                key={item}
++                className="flex items-start gap-3 rounded-xl border bg-white p-4 text-[15px] leading-6"
++              >
++                <Check className="mt-0.5 size-4 shrink-0" />
++                {item}
++              </li>
++            ))}
++          </ul>
++        </div>
++      </section>
++
++      {/* RODZAJE */}
++      <section className="border-t">
++        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
++          <div className="max-w-2xl">
++            <p className="mb-4 text-sm font-medium text-muted-foreground">
++              Rodzaje stron
++            </p>
++            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++              Jaką stronę potrzebujesz?
++            </h2>
++          </div>
++
++          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2">
++            {types.map((type) => (
++              <div key={type.title} className="bg-background p-7">
++                <h3 className="text-lg font-medium tracking-tight">
++                  {type.title}
++                </h3>
++                <p className="mt-3 text-sm leading-6 text-muted-foreground">
++                  {type.description}
++                </p>
++              </div>
++            ))}
++          </div>
++        </div>
++      </section>
++
++      {/* TECHNOLOGIE */}
++      <section className="border-t">
++        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
++          <div className="max-w-3xl">
++            <p className="mb-4 text-sm font-medium text-muted-foreground">
++              Technologie
++            </p>
++            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++              Next.js lub WordPress - dobrane do celu.
++            </h2>
++            <p className="mt-6 text-lg leading-8 text-muted-foreground">
++              Strony w Next.js są bardzo szybkie, bezpieczne i świetnie radzą
++              sobie w Google. WordPress daje wygodny panel i ogromny wybór
++              wtyczek. Na co dzień pracuję z React, Next.js, TypeScript
++              i Tailwind CSS, a WordPress znam od lat. Nie wiesz, co wybrać?
++              Przeczytaj porównanie{" "}
++              <Link
++                href="/blog/wordpress-czy-next-js"
++                className="text-foreground underline underline-offset-4"
++              >
++                WordPress czy Next.js
++              </Link>
++              .
++            </p>
++          </div>
++        </div>
++      </section>
++
++      {/* PROCES */}
++      <section className="border-t">
++        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
++          <div className="max-w-2xl">
++            <p className="mb-4 text-sm font-medium text-muted-foreground">
++              Jak pracuję
++            </p>
++            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++              Od rozmowy do gotowej strony.
++            </h2>
++            <p className="mt-6 text-lg leading-8 text-muted-foreground">
++              Szczegóły terminów opisuję w artykule{" "}
++              <Link
++                href="/blog/ile-trwa-stworzenie-strony-internetowej"
++                className="text-foreground underline underline-offset-4"
++              >
++                ile trwa stworzenie strony internetowej
++              </Link>
++              .
++            </p>
++          </div>
++
++          <ol className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
++            {steps.map((step, index) => (
++              <li key={step.title} className="rounded-xl border bg-white p-5">
++                <span className="text-sm font-medium text-muted-foreground">
++                  0{index + 1}
++                </span>
++                <h3 className="mt-6 text-xl font-medium tracking-tight">
++                  {step.title}
++                </h3>
++                <p className="mt-3 text-sm leading-6 text-muted-foreground">
++                  {step.description}
++                </p>
++              </li>
++            ))}
++          </ol>
++        </div>
++      </section>
++
++      {/* FAQ */}
++      <section className="border-t" id="faq">
++        <div className="mx-auto max-w-3xl px-6 py-24">
++          <p className="mb-4 text-sm font-medium text-muted-foreground">FAQ</p>
++          <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++            Najczęstsze pytania
++          </h2>
++
++          <div className="mt-12 divide-y border-y">
++            {faq.map((item) => (
++              <details key={item.question} className="group py-5">
++                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
++                  {item.question}
++                  <span className="text-muted-foreground transition-transform group-open:rotate-45">
++                    +
++                  </span>
++                </summary>
++                <p className="mt-3 leading-7 text-muted-foreground">
++                  {item.answer}
++                </p>
++              </details>
++            ))}
++          </div>
++        </div>
++      </section>
++
++      {/* BLOG */}
++      {posts.length > 0 && (
++        <section className="border-t">
++          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
++            <p className="mb-4 text-sm font-medium text-muted-foreground">
++              Poradniki
++            </p>
++            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++              Zanim zamówisz stronę
++            </h2>
++
++            <div className="mt-12 grid gap-4 md:grid-cols-2">
++              {posts.map((post) => (
++                <Link
++                  key={post.slug}
++                  href={`/blog/${post.slug}`}
++                  className="group flex flex-col rounded-2xl border bg-white p-6 transition-colors hover:bg-muted/20"
++                >
++                  <h3 className="text-lg font-medium tracking-tight">
++                    {post.title}
++                  </h3>
++                  <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
++                    {post.description}
++                  </p>
++                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium">
++                    Czytaj
++                    <ArrowUpRight className="size-4" />
++                  </span>
++                </Link>
++              ))}
++            </div>
++          </div>
++        </section>
++      )}
++
++      {/* CHAT */}
++      <section className="border-t">
++        <div className="mx-auto max-w-3xl px-6 py-24">
++          <h2 className="mb-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
++            Opowiedz o swojej stronie.
++          </h2>
++          <Chat
++            introMessages={[
++              "Cześć 👋",
++              "Jaką stronę internetową potrzebujesz dla swojej firmy?",
++            ]}
++            suggestions={[
++              "Strona firmowa",
++              "Landing page pod jedną usługę",
++              "Nowa wersja obecnej strony",
++              "Nie wiem jeszcze, chcę się poradzić",
++            ]}
++          />
++        </div>
++      </section>
++
++      <script
++        type="application/ld+json"
++        dangerouslySetInnerHTML={{
++          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
++        }}
++      />
++    </main>
++  );
++}
+diff --git a/src/components/chat.tsx b/src/components/chat.tsx
+index ba31d7b..b230e5f 100644
+--- a/src/components/chat.tsx
++++ b/src/components/chat.tsx
+@@ -23,9 +23,27 @@ type ChatMessage = {
+ 
+ type ChatProps = {
+   className?: string;
++  introMessages?: string[];
++  suggestions?: string[];
+ };
+ 
+-export function Chat({ className }: ChatProps) {
++const DEFAULT_INTRO = [
++  "Cześć 👋",
++  "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
++];
++
++const DEFAULT_SUGGESTIONS = [
++  "Aplikacja dla mojej firmy",
++  "Własny SaaS / startup",
++  "Panel dla klientów",
++  "Nie wiem jeszcze, chcę się poradzić",
++];
++
++export function Chat({
++  className,
++  introMessages = DEFAULT_INTRO,
++  suggestions = DEFAULT_SUGGESTIONS,
++}: ChatProps) {
+   const messagesContainerRef = useRef<HTMLDivElement>(null);
+ 
+   const [input, setInput] = useState("");
+@@ -38,13 +56,6 @@ export function Chat({ className }: ChatProps) {
+ 
+   const [introDone, setIntroDone] = useState(false);
+ 
+-  const suggestions = [
+-    "Aplikacja dla mojej firmy",
+-    "Własny SaaS / startup",
+-    "Panel dla klientów",
+-    "Nie wiem jeszcze, chcę się poradzić",
+-  ];
+-
+   const showSuggestions =
+   introDone && !messages.some((m) => m.role === "user");
+ 
+@@ -60,10 +71,7 @@ export function Chat({ className }: ChatProps) {
+   }, [messages, isTyping, introDone]);
+ 
+   useEffect(() => {
+-    const initialMessages = [
+-      "Cześć 👋",
+-      "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
+-    ];
++    const initialMessages = introMessages;
+ 
+     let cancelled = false;
+ 
+@@ -98,6 +106,8 @@ export function Chat({ className }: ChatProps) {
+     return () => {
+       cancelled = true;
+     };
++    // Intro odtwarzamy tylko raz, przy pierwszym renderze.
++    // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, []);
+ 
+   const sendMessage = async (text?: string) => {
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index 64ad5a2..677e313 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -8,6 +8,10 @@ const navigation = [
+     label: "Usługi",
+     href: "/#services",
+   },
++  {
++    label: "Strony internetowe",
++    href: "/strony-internetowe",
++  },
+   {
+     label: "Proces",
+     href: "/#process",
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 61d3bcc..7f82ca0 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -16,6 +16,10 @@ const navigation = [
+     label: "Usługi",
+     href: "/#services",
+   },
++  {
++    label: "Strony internetowe",
++    href: "/strony-internetowe",
++  },
+   {
+     label: "Proces",
+     href: "/#process",
+diff --git a/src/components/hero.tsx b/src/components/hero.tsx
+index 16f4cda..409b73d 100644
+--- a/src/components/hero.tsx
++++ b/src/components/hero.tsx
+@@ -1,15 +1,21 @@
+ export function Hero() {
+   return (
+     <section className="flex flex-col justify-center px-6 py-8 lg:px-12 xl:px-20">
+-      <h1 className="max-w-xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
++      <h1 className="mb-5 max-w-xl text-sm font-medium text-muted-foreground">
++        Tworzenie stron internetowych i aplikacji na zamówienie
++      </h1>
++
++      <p className="max-w-xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+         Masz pomysł?
+         <br />
+         <span className="shimmer">Zbudujmy go.</span>
+-      </h1>
++      </p>
+ 
+-      <p className="mt-6 hidden max-w-lg text-lg leading-8 text-muted-foreground lg:block">
+-        Opowiedz mi, co chcesz stworzyć. Razem określimy zakres, najważniejsze
+-        funkcje i najlepszy sposób na realizację.
++      <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8">
++        Projektuję i koduję szybkie strony internetowe dla firm, landing page
++        oraz aplikacje webowe w Next.js i WordPress. Opowiedz mi, co chcesz
++        stworzyć - razem określimy zakres, najważniejsze funkcje i najlepszy
++        sposób na realizację.
+       </p>
+ 
+       <div className="mt-8 hidden items-center gap-6 text-sm text-muted-foreground lg:flex">
+diff --git a/src/components/services.tsx b/src/components/services.tsx
+index c53a0a0..b2ca697 100644
+--- a/src/components/services.tsx
++++ b/src/components/services.tsx
+@@ -1,3 +1,4 @@
++import Link from "next/link";
+ import { ArrowUpRight, Bot, Boxes, Code2, Globe, Layers3 } from "lucide-react";
+ 
+ const services = [
+@@ -7,6 +8,7 @@ const services = [
+     description:
+       "Nowoczesne strony firmowe, strony usługowe i landing page nastawione na dobry design, szybkość i pozyskiwanie klientów.",
+     icon: Globe,
++    href: "/strony-internetowe",
+   },
+   {
+     number: "02",
+@@ -55,7 +57,7 @@ export function Services() {
+           </p>
+ 
+           <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+-            Nie tylko aplikacje.
++            Strony internetowe, aplikacje i automatyzacje.
+           </h2>
+ 
+           <p className="mt-6 text-lg leading-8 text-muted-foreground">
+@@ -89,6 +91,16 @@ export function Services() {
+                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                   {service.description}
+                 </p>
++
++                {"href" in service && service.href && (
++                  <Link
++                    href={service.href}
++                    className="mt-5 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
++                  >
++                    Tworzenie stron internetowych
++                    <ArrowUpRight className="size-4" />
++                  </Link>
++                )}
+               </div>
+             );
+           })}
+diff --git a/src/content/blog/co-powinna-zawierac-dobra-strona-internetowa.md b/src/content/blog/co-powinna-zawierac-dobra-strona-internetowa.md
+index d8931af..12aea65 100644
+--- a/src/content/blog/co-powinna-zawierac-dobra-strona-internetowa.md
++++ b/src/content/blog/co-powinna-zawierac-dobra-strona-internetowa.md
+@@ -2,6 +2,7 @@
+ title: "Co powinna zawierać dobra strona internetowa firmy w 2026 roku?"
+ description: "Praktyczny przewodnik po kluczowych elementach skutecznej witryny firmowej. Dowiedz się, co naprawdę buduje zaufanie i przyciąga klientów."
+ date: "2026-10-29"
++updated: "2026-11-29"
+ author: "Marcin Zogrodnik"
+ tags:
+   - Strony WWW
+@@ -9,7 +10,7 @@ tags:
+   - Projektowanie
+ ---
+ 
+-Wyobraź sobie, że Twoja strona internetowa to wirtualna siedziba firmy. Kiedy potencjalny klient otwiera drzwiczki – czyli klika w Twój link – w ułamku sekundy wyrabia sobie zdanie o Twoim biznesie. Jeśli zstanie w środku chaos, trudno dostępne informacje i brak jasnej oferty, po prostu wyjdzie i pójdzie do konkurencji.
++Wyobraź sobie, że Twoja strona internetowa to wirtualna siedziba firmy. Kiedy potencjalny klient otwiera drzwiczki – czyli klika w Twój link – w ułamku sekundy wyrabia sobie zdanie o Twoim biznesie. Jeśli zastanie w środku chaos, trudno dostępne informacje i brak jasnej oferty, po prostu wyjdzie i pójdzie do konkurencji.
+ 
+ Wielu właścicieli firm zastanawia się, co tak naprawdę powinno znaleźć się na firmowej stronie WWW. Czy wystarczy kilka zdań i numer telefonu? A może trzeba załadować tam całą historię firmy od czasów szkolnych?
+ 
+@@ -100,8 +101,12 @@ Dobra strona internetowa musi być:
+ - **Responsywna (RWD):** Elementy, teksty i przyciski powinny automatycznie dopasowywać się do ekranu smartfona.
+ - **Szybka:** Zdjęcia muszą być odpowiednio zmniejszone i skompresowane, aby strona ładowała się błyskawicznie nawet przy słabszym zasięgu.
+ 
++Szybkość i wersja mobilna mają też wpływ na to, jak Google ocenia stronę. Więcej o tym przeczytasz w artykule [jak sprawić, żeby strona była widoczna w Google](/blog/strona-internetowa-a-seo).
++
+ ## Podsumowanie
+ 
+ Tworzenie strony internetowej to nie konkurs na najdziwniejszą animację czy najbardziej skomplikowane grafiki. Strona firmowa to narzędzie biznesowe – ma budować wiarygodność, odpowiadać na pytania klientów i zachęcać ich do kontaktu.
+ 
+ Zadbaj o jasny przekaz, proste nawigowanie, dowody zaufania i ułatwiony kontakt. To wystarczy, żeby Twoja witryna zaczęła przynosić realne zapytania od nowych klientów.
++
++Jeśli planujesz nową stronę, sprawdź też, [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa) i [jak wybrać dobrego wykonawcę](/blog/jak-wybrac-wykonawce-strony-internetowej). A jeśli wolisz od razu porozmawiać o konkretach - zobacz, jak wygląda [tworzenie stron internetowych](/strony-internetowe) u mnie.
+diff --git a/src/content/blog/ile-kosztuje-strona-internetowa.md b/src/content/blog/ile-kosztuje-strona-internetowa.md
+index becfd62..6b9b07f 100644
+--- a/src/content/blog/ile-kosztuje-strona-internetowa.md
++++ b/src/content/blog/ile-kosztuje-strona-internetowa.md
+@@ -2,6 +2,7 @@
+ title: "Ile kosztuje strona internetowa w 2026 roku?"
+ description: "Od czego zależy cena strony WWW i jakie elementy mają największy wpływ na wycenę projektu."
+ date: "2026-09-24"
++updated: "2026-11-29"
+ author: "Marcin Zogrodnik"
+ tags:
+   - Strony WWW
+@@ -24,11 +25,11 @@ Na finalny koszt realizacji wpływa przede wszystkim zakres prac oraz to, co dok
+ 
+ ### 2. Projekt i indywidualne podejście
+ 
+-Gotowy szablon jest tańszy, ale niesie ze sobą ograniczenia wydajnościowe i powtarzalny wygląd. Indywidualny projekt dedykowany Twojej marce wymaga więcej czasu, ale pozwala wyróżnić się na tle konkurencji i idealnie dopasować stronę do Twoich klientów.
++Gotowy szablon jest tańszy, ale niesie ze sobą ograniczenia wydajnościowe i powtarzalny wygląd. Indywidualny projekt dedykowany Twojej marce wymaga więcej czasu (o tym, ile dokładnie, piszę w artykule [ile trwa stworzenie strony internetowej](/blog/ile-trwa-stworzenie-strony-internetowej)), ale pozwala wyróżnić się na tle konkurencji i idealnie dopasować stronę do Twoich klientów.
+ 
+ ### 3. Szybkość i optymalizacja techniczna
+ 
+-Dobrze zbudowana strona to nie tylko ładny wygląd, ale też optymalizacja pod kątem szybkości ładowania, responsywność na urządzeniach mobilnych oraz podstawowe przygotowanie pod SEO. To elementy, które bezpośrednio wpływają na to, czy klient zostanie na stronie, czy z niej ucieknie.
++Dobrze zbudowana strona to nie tylko ładny wygląd, ale też optymalizacja pod kątem szybkości ładowania, responsywność na urządzeniach mobilnych oraz podstawowe [przygotowanie pod SEO](/blog/strona-internetowa-a-seo). To elementy, które bezpośrednio wpływają na to, czy klient zostanie na stronie, czy z niej ucieknie.
+ 
+ ### 4. Integracje i dodatkowe funkcjonalności
+ 
+@@ -42,10 +43,12 @@ Cena rośnie wraz z dodatkowymi wymaganiami, takimi jak:
+ 
+ Współpraca bezpośrednio z doświadczonym programistą i designerem ma dużą przewagę nad agencją czy software housem: **nie płacisz za marżę menedżerów, biuro czy rozbudowany aparat dystrybucji**.
+ 
+-Dostajesz bezpośredni kontakt, elastyczność i rozwiązanie skrojone idealnie pod Twoje realne potrzeby, bez narzucania niepotrzebnych technologii.
++Dostajesz bezpośredni kontakt, elastyczność i rozwiązanie skrojone idealnie pod Twoje realne potrzeby, bez narzucania niepotrzebnych technologii. Na co zwrócić uwagę przy wyborze, opisuję w poradniku [jak wybrać wykonawcę strony internetowej](/blog/jak-wybrac-wykonawce-strony-internetowej).
+ 
+ ## Podsumowanie
+ 
+-Zamiast pytać „ile ogólnie kosztuje strona”, warto zapytać: **czego dokładnie potrzebuje mój biznes na start?**
++Zamiast pytać „ile ogólnie kosztuje strona”, warto zapytać: **czego dokładnie potrzebuje mój biznes na start?** Pomoże Ci w tym lista elementów, które [powinna zawierać dobra strona internetowa](/blog/co-powinna-zawierac-dobra-strona-internetowa).
++
++Zobacz też, co obejmuje moja usługa [tworzenia stron internetowych dla firm](/strony-internetowe).
+ 
+ Chcesz poznać wycenę swojego pomysłu? Skorzystaj z czatu poniżej – opisz własnymi słowami, czego potrzebujesz, i wypełnij krótki brief. Przeanalizuję Twój pomysł i dobierzemy najlepsze rozwiązanie.
+diff --git a/src/content/blog/ile-trwa-stworzenie-strony-internetowej.md b/src/content/blog/ile-trwa-stworzenie-strony-internetowej.md
+index 032ca5d..e499c9e 100644
+--- a/src/content/blog/ile-trwa-stworzenie-strony-internetowej.md
++++ b/src/content/blog/ile-trwa-stworzenie-strony-internetowej.md
+@@ -2,6 +2,7 @@
+ title: "Ile trwa stworzenie strony internetowej?"
+ description: "Od czego zależy czas stworzenia strony internetowej? Sprawdź, ile może potrwać prosta strona, projekt indywidualny i bardziej rozbudowana witryna."
+ date: "2026-09-25"
++updated: "2026-11-29"
+ author: "Marcin Zogrodnik"
+ tags:
+   - Strony internetowe
+@@ -58,7 +59,7 @@ Next.js dobrze sprawdza się również wtedy, gdy strona może być w przyszło
+ 
+ Nie oznacza to jednak, że każdą stronę warto budować w Next.js. Jeżeli potrzebujesz prostej strony firmowej i zależy Ci przede wszystkim na łatwej edycji treści, WordPress może być wystarczający.
+ 
+-Dlatego technologię najlepiej dobrać dopiero wtedy, kiedy wiadomo, czego naprawdę potrzebujesz.
++Dlatego technologię najlepiej dobrać dopiero wtedy, kiedy wiadomo, czego naprawdę potrzebujesz. Dokładniejsze porównanie znajdziesz w artykule [WordPress czy Next.js - co wybrać](/blog/wordpress-czy-next-js).
+ 
+ ## Ile czasu może zająć stworzenie strony?
+ 
+@@ -80,7 +81,7 @@ Taki projekt będzie więc trwał dłużej niż strona oparta na gotowym szablon
+ 
+ Jeżeli strona ma posiadać rozbudowane formularze, integracje z innymi systemami, panel administracyjny albo niestandardową logikę, czas pracy może być jeszcze większy.
+ 
+-W takim przypadku tak naprawdę nie tworzymy już tylko strony. Tworzymy małą aplikację internetową.
++W takim przypadku tak naprawdę nie tworzymy już tylko strony. Tworzymy małą aplikację internetową. Zakres prac wpływa oczywiście nie tylko na czas, ale też na to, [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa).
+ 
+ ## Co może najbardziej wydłużyć projekt?
+ 
+@@ -126,4 +127,4 @@ Dlatego zamiast pytać tylko „ile trwa stworzenie strony?”, lepiej najpierw
+ 
+ Masz pomysł na stronę, ale nie wiesz jeszcze, jak ją zbudować?
+ 
+-Opowiedz mi, czego potrzebujesz. Pomogę dobrać odpowiednie rozwiązanie i określić, co będzie potrzebne do stworzenia strony.
++Opowiedz mi, czego potrzebujesz. Pomogę dobrać odpowiednie rozwiązanie i określić, co będzie potrzebne do stworzenia strony. Szczegóły współpracy znajdziesz na stronie [tworzenie stron internetowych](/strony-internetowe).
+diff --git a/src/content/blog/jak-wybrac-wykonawce-strony-internetowej.md b/src/content/blog/jak-wybrac-wykonawce-strony-internetowej.md
+new file mode 100644
+index 0000000..7b6cac5
+--- /dev/null
++++ b/src/content/blog/jak-wybrac-wykonawce-strony-internetowej.md
+@@ -0,0 +1,114 @@
++---
++title: "Jak wybrać wykonawcę strony internetowej? 9 rzeczy, które warto sprawdzić"
++description: "Freelancer, agencja czy kreator? Sprawdź, na co zwrócić uwagę przy wyborze wykonawcy strony internetowej, jakie pytania zadać i jakich sygnałów ostrzegawczych unikać."
++date: "2026-11-29"
++author: "Marcin Zogrodnik"
++tags:
++  - Strony WWW
++  - Biznes
++  - Freelance
++---
++
++Wybór wykonawcy strony internetowej to decyzja, której skutki widać jeszcze długo po zakończeniu projektu. Dobra strona przez lata przynosi zapytania od klientów. Źle zrobiona strona wymaga ciągłych poprawek, wolno się ładuje, nie pojawia się w Google, a czasem trzeba ją po prostu zbudować od nowa.
++
++Problem polega na tym, że na pierwszy rzut oka wiele ofert wygląda podobnie. Każdy obiecuje „nowoczesny design”, „responsywność” i „SEO”. Jak w takim razie odróżnić dobrego wykonawcę od takiego, który zostawi Cię z problemem?
++
++Poniżej znajdziesz listę rzeczy, które warto sprawdzić, zanim podpiszesz umowę.
++
++## Freelancer, agencja czy kreator stron?
++
++Zanim zaczniesz porównywać konkretne osoby, warto zdecydować, jaki model współpracy Ci odpowiada.
++
++- **Kreator stron (Wix, Squarespace itp.)** - najtańsza opcja na start, ale całą pracę wykonujesz sam. Sprawdzi się, jeśli masz czas, wyczucie estetyki i potrzebujesz bardzo prostej wizytówki.
++- **Agencja** - zespół ludzi, często szeroki zakres usług (strona, reklamy, social media). Płacisz jednak za project managerów, biuro i marżę. Kontakt zwykle idzie przez opiekuna, a nie przez osobę, która faktycznie tworzy stronę.
++- **Freelancer** - bezpośredni kontakt z osobą, która projektuje i koduje. Zwykle szybsza komunikacja i niższa cena przy podobnej jakości. Trzeba jednak dobrze sprawdzić, z kim się pracuje.
++
++Dla większości małych i średnich firm doświadczony freelancer jest najlepszym kompromisem między jakością, ceną i wygodą współpracy.
++
++## 1. Portfolio - ale oglądane uważnie
++
++Portfolio to pierwsza rzecz, którą każdy sprawdza. Warto jednak patrzeć nie tylko na zrzuty ekranu.
++
++Otwórz kilka realizacji na telefonie. Sprawdź, czy strony szybko się ładują, czy menu działa wygodnie i czy teksty są czytelne. Zrzut ekranu może wyglądać świetnie, a działająca strona może być wolna i niewygodna.
++
++Zwróć też uwagę, czy realizacje różnią się od siebie. Jeśli wszystkie wyglądają tak samo, możliwe, że wykonawca za każdym razem używa tego samego szablonu.
++
++## 2. Opinie prawdziwych klientów
++
++Opinie z imieniem, nazwiskiem i nazwą firmy są dużo bardziej wiarygodne niż anonimowe cytaty. Jeśli to możliwe, sprawdź opinie w Google lub na LinkedIn.
++
++Dobry sygnał to opinie, które opisują współpracę, a nie tylko efekt. Zdania typu „szybko odpowiadał” czy „cierpliwie tłumaczył” mówią więcej niż „strona jest ładna”.
++
++## 3. Czy wykonawca pyta o Twój biznes?
++
++To jeden z najlepszych testów. Dobry wykonawca zanim poda cenę, zapyta:
++
++- kim są Twoi klienci,
++- co strona ma osiągnąć (telefony, zapytania, sprzedaż, rezerwacje),
++- jakie usługi są dla Ciebie najważniejsze,
++- czy masz już treści, zdjęcia i logo.
++
++Jeśli ktoś podaje cenę po jednym zdaniu, nie wiedząc nic o Twojej firmie, prawdopodobnie sprzedaje gotowy szablon, a nie rozwiązanie.
++
++## 4. Jasna wycena i zakres prac
++
++Oferta powinna jasno opisywać, co dostajesz. Liczba podstron, projekt graficzny, formularze, wersja mobilna, wdrożenie, podstawowe SEO, poprawki.
++
++Zapytaj też o rzeczy, które często są pomijane:
++
++- kto przygotowuje treści i zdjęcia,
++- ile rund poprawek jest w cenie,
++- co jest dodatkowo płatne,
++- kto płaci za domenę i hosting.
++
++Więcej o tym, co wpływa na cenę, przeczytasz w artykule [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa).
++
++## 5. Do kogo należy strona, domena i dostępy?
++
++To bardzo ważny punkt, o którym wiele osób myśli dopiero wtedy, gdy jest problem.
++
++Domena powinna być zarejestrowana na Ciebie lub Twoją firmę. Po zakończeniu projektu powinieneś mieć dostęp do panelu strony, hostingu i kodu. Jeśli wykonawca chce, żeby wszystko było „na nim”, a Ty dostajesz tylko gotową stronę, w razie zakończenia współpracy możesz mieć poważny kłopot.
++
++## 6. Szybkość i podstawy SEO
++
++Każdy wykonawca napisze, że jego strony są „zoptymalizowane pod SEO”. Warto to sprawdzić.
++
++Wejdź na [PageSpeed Insights](https://pagespeed.web.dev/) i wklej adres jednej ze stron z portfolio. Wynik nie musi być idealny, ale strona nie powinna ładować się kilka sekund na telefonie.
++
++Zapytaj też, czy strona będzie miała mapę strony, poprawne nagłówki, meta opisy i czy zostanie podpięta do Google Search Console. To podstawy, bez których trudno liczyć na widoczność w wyszukiwarce. Więcej na ten temat piszę w artykule [jak sprawić, żeby strona była widoczna w Google](/blog/strona-internetowa-a-seo).
++
++## 7. Technologia dobrana do potrzeb
++
++Dobry wykonawca nie powinien wciskać jednej technologii każdemu klientowi. Czasem najlepszy będzie WordPress, czasem Next.js, a czasem wystarczy prosty landing page.
++
++Zapytaj, dlaczego wykonawca proponuje konkretne rozwiązanie i czy będziesz mógł samodzielnie edytować treści. Jeśli nie wiesz, co wybrać, zajrzyj do porównania [WordPress czy Next.js](/blog/wordpress-czy-next-js).
++
++## 8. Komunikacja i terminy
++
++Zwróć uwagę, jak wygląda kontakt już na etapie rozmowy. Jeśli na pierwszą wiadomość czekasz tydzień, w trakcie projektu raczej nie będzie lepiej.
++
++Zapytaj o realny termin i o to, od czego zależy. Uczciwy wykonawca powie Ci, że termin w dużej mierze zależy też od tego, jak szybko dostarczysz materiały. Więcej o tym w artykule [ile trwa stworzenie strony internetowej](/blog/ile-trwa-stworzenie-strony-internetowej).
++
++## 9. Co dzieje się po uruchomieniu strony?
++
++Strona to nie jest jednorazowy projekt. Po starcie pojawią się drobne zmiany, nowe usługi, aktualizacje czy pytania.
++
++Sprawdź, czy wykonawca oferuje wsparcie po uruchomieniu, jak szybko reaguje na zgłoszenia i ile kosztują drobne zmiany.
++
++## Sygnały ostrzegawcze
++
++Uważaj, jeśli wykonawca:
++
++- podaje cenę bez żadnych pytań o Twoją firmę,
++- nie pokazuje działających realizacji, tylko grafiki,
++- obiecuje „pierwsze miejsce w Google” w określonym terminie,
++- nie chce przekazać dostępów i domeny,
++- nie potrafi prostym językiem wytłumaczyć, co robi i dlaczego.
++
++Szczególnie obietnice gwarantowanych pozycji w Google są sygnałem, żeby zachować ostrożność. Nikt nie kontroluje wyników wyszukiwania i nikt nie może ich zagwarantować.
++
++## Podsumowanie
++
++Najlepszy wykonawca to nie zawsze ten najtańszy ani ten z najładniejszym portfolio. To osoba, która rozumie Twój biznes, jasno komunikuje zakres i koszty, buduje szybkie strony i zostawia Ci pełną kontrolę nad tym, za co zapłaciłeś.
++
++Jeśli szukasz wykonawcy, zobacz, jak wygląda [tworzenie stron internetowych](/strony-internetowe) u mnie, albo po prostu opisz swój projekt w czacie poniżej. Odpowiem na pytania i przygotuję wstępną wycenę.
+diff --git a/src/content/blog/strona-internetowa-a-seo.md b/src/content/blog/strona-internetowa-a-seo.md
+new file mode 100644
+index 0000000..3419ace
+--- /dev/null
++++ b/src/content/blog/strona-internetowa-a-seo.md
+@@ -0,0 +1,115 @@
++---
++title: "Jak sprawić, żeby strona internetowa była widoczna w Google? Poradnik SEO dla firm"
++description: "Dlaczego nowej strony nie ma w Google i co zrobić, żeby klienci ją znaleźli. Praktyczne podstawy SEO dla właścicieli firm: technika, treści, wizytówka Google i linki."
++date: "2026-11-29"
++author: "Marcin Zogrodnik"
++tags:
++  - SEO
++  - Strony WWW
++  - Biznes
++---
++
++Nowa strona jest gotowa, wygląda świetnie, ale po wpisaniu w Google nazwy usługi nie ma jej nigdzie. To bardzo częsta sytuacja i nie oznacza, że coś poszło nie tak. Strona internetowa nie pojawia się na wysokich pozycjach automatycznie. Google musi ją najpierw znaleźć, zrozumieć i uznać za wartościową odpowiedź na pytanie użytkownika.
++
++W tym artykule opisuję podstawy SEO, które realnie wpływają na widoczność strony firmowej. Bez żargonu i bez obietnic „pierwszego miejsca w tydzień”.
++
++## Dlaczego mojej strony nie ma w Google?
++
++Najczęstsze powody to:
++
++- **strona jest nowa** - Google potrzebuje czasu, żeby ją odwiedzić i zaindeksować,
++- **Google o niej nie wie** - strona nie została zgłoszona w Google Search Console i nie prowadzą do niej żadne linki,
++- **strona blokuje indeksowanie** - np. przez pozostawione ustawienie „nie indeksuj” z etapu budowy,
++- **treść nie odpowiada na wyszukiwane frazy** - strona mówi o firmie, ale nie o tym, czego szukają klienci,
++- **konkurencja jest silniejsza** - inne strony mają więcej treści, linków i dłuższą historię.
++
++Dobra wiadomość jest taka, że na większość z tych rzeczy masz wpływ.
++
++## 1. Fundament techniczny
++
++To część, za którą odpowiada wykonawca strony. Bez niej nawet najlepsze treści będą miały trudniej.
++
++- **Szybkość ładowania** - szczególnie na telefonach. Możesz ją sprawdzić w [PageSpeed Insights](https://pagespeed.web.dev/).
++- **Wersja mobilna** - Google ocenia przede wszystkim mobilną wersję strony.
++- **Poprawna struktura nagłówków** - jeden nagłówek H1 na stronie, który mówi, o czym ona jest, i logiczne nagłówki H2, H3.
++- **Tytuły i opisy stron** - każda podstrona powinna mieć unikalny tytuł i opis, który zachęca do kliknięcia w wynikach wyszukiwania.
++- **Mapa strony (sitemap.xml)** - ułatwia Google znalezienie wszystkich podstron.
++- **Dane strukturalne** - dodatkowe informacje w kodzie, które pomagają Google zrozumieć, czym jest firma, usługa czy artykuł.
++- **Certyfikat SSL** - adres powinien zaczynać się od https.
++
++Na tym etapie wybór technologii ma znaczenie mniejsze, niż się wydaje. Zarówno WordPress, jak i Next.js pozwalają to zrobić dobrze. Porównanie obu rozwiązań znajdziesz w artykule [WordPress czy Next.js](/blog/wordpress-czy-next-js).
++
++## 2. Zgłoś stronę w Google Search Console
++
++[Google Search Console](https://search.google.com/search-console) to darmowe narzędzie od Google. Po dodaniu strony i przesłaniu mapy strony zobaczysz:
++
++- które podstrony są w indeksie,
++- na jakie frazy strona pojawia się w wynikach,
++- ile osób kliknęło w Twoją stronę,
++- czy Google znalazł jakieś błędy.
++
++To pierwsze miejsce, które warto sprawdzić, jeśli strony nie ma w wynikach.
++
++## 3. Jedna usługa = jedna podstrona
++
++To jedna z najczęściej pomijanych rzeczy na stronach firmowych. Jeśli wszystkie usługi są opisane w kilku zdaniach na stronie głównej, Google ma trudność z dopasowaniem strony do konkretnych zapytań.
++
++Lepsze rozwiązanie to osobna podstrona dla każdej ważnej usługi. Przykładowo zamiast jednej sekcji „Usługi” z listą punktów:
++
++- /remonty-lazienek
++- /ukladanie-plytek
++- /remonty-mieszkan
++
++Każda taka podstrona może dokładnie opisać usługę, odpowiedzieć na pytania klientów, pokazać realizacje i mieć własny tytuł w Google.
++
++## 4. Treści, które odpowiadają na pytania klientów
++
++Zastanów się, co wpisują w Google Twoi klienci, zanim zdecydują się na zakup. Zwykle nie wpisują nazwy Twojej firmy. Wpisują pytania:
++
++- ile kosztuje...,
++- jak długo trwa...,
++- co wybrać: X czy Y,
++- jak przygotować się do...
++
++Każde takie pytanie to temat na artykuł na blogu lub sekcję FAQ. Dobrze napisany artykuł przyciąga ruch z Google, buduje zaufanie i może prowadzić czytelnika do oferty. Przykładem są artykuły na tym blogu, np. [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa) czy [ile trwa stworzenie strony internetowej](/blog/ile-trwa-stworzenie-strony-internetowej).
++
++Kilka zasad dobrego tekstu pod SEO:
++
++- odpowiadaj konkretnie na pytanie z tytułu,
++- pisz dla ludzi, a nie dla robotów - bez upychania słów kluczowych,
++- używaj nagłówków, list i krótkich akapitów,
++- linkuj do innych artykułów i do strony z ofertą.
++
++## 5. Linkowanie wewnętrzne
++
++Linki między podstronami pomagają Google zrozumieć, które strony są najważniejsze, i prowadzą użytkownika dalej. Artykuł o kosztach może linkować do strony usługi, a strona usługi do artykułów, które odpowiadają na pytania klientów.
++
++Dobrze, gdy tekst linku opisuje, dokąd prowadzi. „Sprawdź ofertę tworzenia stron internetowych” jest lepsze niż „kliknij tutaj”.
++
++## 6. Wizytówka Google (Profil Firmy w Google)
++
++Jeśli działasz lokalnie, to jeden z najważniejszych elementów. [Profil Firmy w Google](https://www.google.com/business/) sprawia, że firma pojawia się w Mapach Google i w wynikach lokalnych.
++
++Uzupełnij wszystkie informacje, dodaj zdjęcia, godziny otwarcia, link do strony i zachęcaj klientów do zostawiania opinii. Opinie w Google to jednocześnie silny sygnał dla wyszukiwarki i dla potencjalnych klientów.
++
++## 7. Linki z innych stron
++
++Linki prowadzące do Twojej strony z innych miejsc są dla Google sygnałem, że strona jest wiarygodna. Nie chodzi o kupowanie setek przypadkowych linków, tylko o naturalne źródła:
++
++- katalogi branżowe i lokalne,
++- strony partnerów i dostawców,
++- profile w mediach społecznościowych,
++- artykuły gościnne lub wywiady,
++- strony stowarzyszeń i organizacji, do których należysz.
++
++## 8. Cierpliwość i regularność
++
++SEO to proces, a nie jednorazowe działanie. Pierwsze efekty zwykle widać po kilku tygodniach lub miesiącach, zależnie od konkurencji w branży. Regularne dodawanie wartościowych treści i dbanie o stronę działa lepiej niż jednorazowy zryw.
++
++Uważaj na obietnice typu „gwarantujemy pierwsze miejsce w Google”. Nikt nie kontroluje wyników wyszukiwania. Więcej o tym, na co uważać przy wyborze współpracy, piszę w artykule [jak wybrać wykonawcę strony internetowej](/blog/jak-wybrac-wykonawce-strony-internetowej).
++
++## Podsumowanie
++
++Widoczność w Google zaczyna się od dobrze zbudowanej strony: szybkiej, poprawnej technicznie i z osobnymi podstronami dla usług. Na tym fundamencie budujesz treści, które odpowiadają na pytania klientów, wizytówkę Google i linki z innych stron.
++
++Każda strona, którą tworzę, ma przygotowany fundament techniczny pod SEO - od struktury nagłówków po dane strukturalne i mapę strony. Jeśli planujesz nową stronę albo chcesz poprawić obecną, zobacz, jak wygląda [tworzenie stron internetowych](/strony-internetowe), albo opisz swoją sytuację w czacie poniżej.
+diff --git a/src/content/blog/strona-internetowa-dla-psychologa.md b/src/content/blog/strona-internetowa-dla-psychologa.md
+new file mode 100644
+index 0000000..732f254
+--- /dev/null
++++ b/src/content/blog/strona-internetowa-dla-psychologa.md
+@@ -0,0 +1,102 @@
++---
++title: "Strona internetowa dla psychologa - co powinna zawierać, żeby przyciągać klientów?"
++description: "Jak zbudować stronę internetową gabinetu psychologicznego lub psychoterapeuty: najważniejsze sekcje, umawianie wizyt online, budowanie zaufania i widoczność w Google."
++date: "2026-11-29"
++author: "Marcin Zogrodnik"
++tags:
++  - Strony WWW
++  - Psycholog
++  - Biznes
++---
++
++Osoba, która szuka psychologa, często robi to w trudnym momencie. Przegląda kilka stron, czyta opisy i podejmuje decyzję w dużej mierze na podstawie tego, czy poczuje zaufanie. Strona internetowa gabinetu jest więc czymś więcej niż wizytówką - często to pierwszy kontakt z Tobą jako specjalistą.
++
++W tym artykule opisuję, co powinna zawierać dobra strona internetowa dla psychologa, psychoterapeuty czy gabinetu psychologicznego, żeby była pomocna dla klientów i widoczna w Google.
++
++## Czy psycholog potrzebuje własnej strony?
++
++Profile w katalogach i portalach z wizytami są przydatne, ale mają ograniczenia. Wyglądasz tam tak samo jak dziesiątki innych specjalistów, masz mało miejsca na opisanie swojego podejścia, a klient jednym kliknięciem może przejść do konkurencji.
++
++Własna strona daje Ci:
++
++- miejsce na spokojne przedstawienie siebie i swojego sposobu pracy,
++- pełną kontrolę nad tym, co i jak komunikujesz,
++- możliwość pojawienia się w Google na frazy typu „psycholog [miasto]” czy „terapia par online”,
++- niezależność od zmian regulaminów i cenników portali.
++
++## 1. Jasny komunikat na start
++
++Na górze strony odwiedzający powinien od razu zrozumieć: kim jesteś, komu pomagasz i jak się z Tobą umówić.
++
++Przykładowo: „Psycholog i psychoterapeuta poznawczo-behawioralny. Pomagam dorosłym w pracy z lękiem i stresem. Konsultacje w gabinecie w [mieście] i online.” Do tego jeden wyraźny przycisk - „Umów konsultację”.
++
++## 2. O mnie - kwalifikacje i podejście
++
++To jedna z najważniejszych podstron. Klienci chcą wiedzieć, z kim będą rozmawiać. Warto opisać:
++
++- wykształcenie i kwalifikacje,
++- nurt terapeutyczny i to, co oznacza on w praktyce,
++- szkolenia i doświadczenie,
++- informację o superwizji,
++- kilka zdań bardziej osobistych o tym, dlaczego pracujesz w ten sposób.
++
++Dobre, naturalne zdjęcie robi tu ogromną różnicę. Zdjęcie z telefonu na tle ściany sprawia zupełnie inne wrażenie niż profesjonalne, ciepłe zdjęcie portretowe.
++
++## 3. Z czym możesz przyjść - obszary pomocy
++
++Zamiast ogólnego „pomagam w trudnościach” opisz konkretne obszary, np. lęk, depresja, kryzys w związku, wypalenie zawodowe, problemy z samooceną.
++
++Każdy ważny obszar warto opisać na osobnej podstronie. Dzięki temu osoba szukająca w Google „terapia lęku online” czy „psycholog wypalenie zawodowe” ma większą szansę trafić właśnie do Ciebie. To ta sama zasada, którą opisuję w artykule [jak sprawić, żeby strona była widoczna w Google](/blog/strona-internetowa-a-seo) - jedna usługa, jedna podstrona.
++
++## 4. Jak wygląda pierwsza wizyta?
++
++Dla wielu osób to pierwszy kontakt z psychologiem i towarzyszy mu niepewność. Krótki opis pierwszego spotkania zmniejsza stres i obniża próg decyzji:
++
++- ile trwa konsultacja,
++- o co możesz zapytać,
++- czy trzeba się jakoś przygotować,
++- jak wygląda dalsza współpraca,
++- czym różni się wizyta w gabinecie od spotkania online.
++
++## 5. Cennik i zasady współpracy
++
++Jasny cennik to wyraz szacunku dla czasu klienta. Osoba, która widzi cenę od razu, nie musi pisać ani dzwonić tylko po to, żeby ją poznać.
++
++Warto też opisać zasady odwoływania wizyt, formy płatności i czas trwania sesji.
++
++## 6. Umawianie wizyt online
++
++Wiele osób woli umówić się bez telefonu - szczególnie gdy temat jest trudny. Możliwość wyboru terminu online lub prosty formularz kontaktowy znacząco ułatwia pierwszy krok.
++
++Taki system może być zintegrowany ze stroną i Twoim kalendarzem, żeby uniknąć podwójnych rezerwacji.
++
++## 7. Dyskrecja i bezpieczeństwo danych
++
++Na stronie psychologa szczególnie ważne są:
++
++- certyfikat SSL (adres z https),
++- jasna polityka prywatności,
++- formularze, które zbierają tylko niezbędne informacje,
++- informacja o zachowaniu tajemnicy zawodowej.
++
++Dobrym pomysłem jest też informacja o tym, gdzie szukać pomocy w sytuacji kryzysowej, np. numer telefonu zaufania i numer alarmowy 112.
++
++## 8. Opinie - z rozwagą
++
++W wielu branżach opinie klientów są najmocniejszym elementem strony. W przypadku psychologów warto podejść do tego ostrożnie i sprawdzić zasady etyki zawodowej, które Cię obowiązują. Część specjalistów rezygnuje z publikowania opinii klientów i buduje zaufanie inaczej - przez kwalifikacje, opis podejścia, artykuły i rzetelne informacje.
++
++## 9. Blog i artykuły
++
++Artykuły na tematy, z którymi pracujesz, pomagają na dwa sposoby. Przyciągają osoby szukające informacji w Google i pozwalają im poznać Twój sposób myślenia, zanim zdecydują się na wizytę.
++
++Nie muszą być długie. Wystarczy rzetelnie odpowiadać na pytania, które słyszysz od klientów.
++
++## 10. Szybkość i wersja mobilna
++
++Większość osób znajdzie Twoją stronę na telefonie. Strona musi ładować się szybko i być wygodna w obsłudze jedną ręką. To też ważny czynnik dla Google. Więcej o elementach dobrej strony piszę w artykule [co powinna zawierać dobra strona internetowa](/blog/co-powinna-zawierac-dobra-strona-internetowa).
++
++## Podsumowanie
++
++Dobra strona internetowa dla psychologa jest spokojna, przejrzysta i konkretna. Jasno mówi, komu pomagasz, przedstawia Cię jako specjalistę, odpowiada na pytania o pierwszą wizytę i pozwala łatwo się umówić.
++
++Przygotowałem gotowe rozwiązanie strony dla psychologów i psychoterapeutów, które uwzględnia wszystkie powyższe elementy i można je dopasować do Twojego gabinetu. Jeśli chcesz je zobaczyć albo potrzebujesz strony zaprojektowanej od zera, napisz w czacie poniżej lub sprawdź, jak wygląda [tworzenie stron internetowych](/strony-internetowe).
+diff --git a/src/content/blog/wordpress-czy-next-js.md b/src/content/blog/wordpress-czy-next-js.md
+new file mode 100644
+index 0000000..0803218
+--- /dev/null
++++ b/src/content/blog/wordpress-czy-next-js.md
+@@ -0,0 +1,86 @@
++---
++title: "WordPress czy Next.js - na czym zbudować stronę firmową?"
++description: "Porównanie WordPressa i Next.js z perspektywy właściciela firmy: szybkość, SEO, edycja treści, bezpieczeństwo i koszty utrzymania. Sprawdź, co lepiej pasuje do Twojej strony."
++date: "2026-11-29"
++author: "Marcin Zogrodnik"
++tags:
++  - Strony WWW
++  - WordPress
++  - Next.js
++---
++
++Jeśli zamawiasz stronę internetową, prędzej czy później usłyszysz pytanie: „Robimy na WordPressie czy w Next.js?”. Dla osoby, która nie zajmuje się programowaniem, to może brzmieć jak techniczny detal. W praktyce ta decyzja wpływa na szybkość strony, wygodę edycji, bezpieczeństwo i koszty utrzymania przez kolejne lata.
++
++Pracuję z obiema technologiami, więc postaram się opisać je uczciwie - bez przekonywania, że jedna jest zawsze lepsza.
++
++## Czym jest WordPress?
++
++WordPress to system zarządzania treścią (CMS). Instalujesz go na hostingu, wybierasz motyw, dodajesz wtyczki i edytujesz treści w panelu administracyjnym. Duża część stron internetowych na świecie działa właśnie na WordPressie.
++
++Jego największa zaleta to wygoda: zmiana tekstu, dodanie wpisu na blogu czy podmiana zdjęcia nie wymagają programisty.
++
++## Czym jest Next.js?
++
++Next.js to framework do budowania stron i aplikacji internetowych oparty na React. Strona jest pisana w kodzie, a nie składana z gotowych motywów i wtyczek. Dzięki temu każdy element jest dopasowany do projektu i nie ma w nim niczego zbędnego.
++
++Next.js wykorzystują zarówno małe firmy, jak i duże serwisy, którym zależy na szybkości i elastyczności.
++
++## Porównanie w praktyce
++
++### Szybkość
++
++**Next.js** zwykle wygrywa. Strony mogą być generowane z wyprzedzeniem i serwowane jako gotowe pliki, a obrazy są automatycznie optymalizowane. Strona ładuje tylko to, czego naprawdę potrzebuje.
++
++**WordPress** może być szybki, ale wymaga to dobrego hostingu, lekkiego motywu, cache i rozsądnej liczby wtyczek. Bardzo często spowalniają go ciężkie page buildery i kilkanaście wtyczek dodanych „na wszelki wypadek”.
++
++Szybkość ma znaczenie, bo użytkownicy niechętnie czekają na wolne strony, a Google bierze pod uwagę wygodę korzystania ze strony, w tym jej szybkość na telefonach.
++
++### SEO
++
++Obie technologie pozwalają zbudować stronę dobrze przygotowaną pod Google. W WordPressie dużo załatwiają wtyczki SEO. W Next.js meta tagi, mapa strony i dane strukturalne są częścią kodu i można je dopracować w każdym szczególe.
++
++Ważniejsze od samej technologii jest to, jak strona zostanie zbudowana: struktura nagłówków, treści, linkowanie wewnętrzne i szybkość. Więcej na ten temat piszę w artykule [jak sprawić, żeby strona była widoczna w Google](/blog/strona-internetowa-a-seo).
++
++### Edycja treści
++
++Tu przewagę ma **WordPress**. Panel jest znany wielu osobom i pozwala samodzielnie zmieniać praktycznie wszystko.
++
++W **Next.js** edycję treści można rozwiązać na kilka sposobów - od plików z treścią, które aktualizuje programista, po podpięcie wygodnego panelu (tzw. headless CMS). To działa bardzo dobrze, ale wymaga zaplanowania na początku projektu.
++
++Jeśli zmieniasz treści na stronie kilka razy w roku, nie musi to być decydujący argument. Jeśli codziennie dodajesz wpisy czy produkty, wygodny panel będzie bardzo ważny.
++
++### Bezpieczeństwo i aktualizacje
++
++WordPress jest popularny, więc jest też częstym celem ataków. Najczęściej problemem są nieaktualne wtyczki i motywy. Strona na WordPressie wymaga regularnych aktualizacji i kopii zapasowych.
++
++Strona w Next.js, szczególnie generowana statycznie, ma dużo mniejszą powierzchnię ataku. Nie ma panelu logowania pod znanym adresem ani dziesiątek wtyczek od różnych autorów.
++
++### Koszty
++
++WordPress często jest tańszy na start, zwłaszcza przy wykorzystaniu gotowego motywu. Trzeba jednak doliczyć hosting, płatne wtyczki i czas na aktualizacje.
++
++Next.js na start zwykle wymaga więcej pracy programisty, ale później utrzymanie bywa prostsze, a hosting małej strony firmowej może być bardzo tani. Więcej o czynnikach wpływających na cenę przeczytasz w artykule [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa).
++
++### Rozbudowa w przyszłości
++
++Jeśli strona ma z czasem zamienić się w coś więcej - panel klienta, system rezerwacji, kalkulator, integracje z innymi systemami - **Next.js** daje dużo większą swobodę. W WordPressie takie funkcje często oznaczają kolejne wtyczki albo kosztowne obejścia.
++
++## Kiedy wybrać WordPress?
++
++- chcesz samodzielnie i często edytować treści,
++- prowadzisz rozbudowany blog lub serwis z wieloma wpisami,
++- zależy Ci na niższym koszcie na start,
++- potrzebujesz typowej funkcji, którą dobrze realizuje sprawdzona wtyczka.
++
++## Kiedy wybrać Next.js?
++
++- szybkość strony jest dla Ciebie priorytetem,
++- chcesz indywidualnego wyglądu bez ograniczeń motywu,
++- planujesz rozwijać stronę o niestandardowe funkcje,
++- nie chcesz martwić się aktualizacjami wtyczek i bezpieczeństwem.
++
++## Podsumowanie
++
++Nie ma jednej dobrej odpowiedzi. WordPress to wygoda i znany panel. Next.js to szybkość, bezpieczeństwo i elastyczność. Najważniejsze, żeby technologię dobrać do Twoich potrzeb, a nie do przyzwyczajeń wykonawcy.
++
++Na tej stronie, którą właśnie czytasz, używam Next.js. Dla klientów buduję strony zarówno w Next.js, jak i na WordPressie - zależnie od tego, co ma większy sens w danym projekcie. Jeśli nie wiesz, co wybrać, sprawdź, jak wygląda [tworzenie stron internetowych](/strony-internetowe) u mnie, albo opisz swój projekt w czacie poniżej.
+diff --git a/src/lib/blog.ts b/src/lib/blog.ts
+index 2eaae9a..e0c4696 100644
+--- a/src/lib/blog.ts
++++ b/src/lib/blog.ts
+@@ -11,6 +11,7 @@ export type BlogPost = {
+   title: string;
+   description: string;
+   date: string;
++  updated?: string;
+   author: string;
+   tags: string[];
+   content: string;
+@@ -37,6 +38,7 @@ export function getAllPosts(): BlogPost[] {
+         title: data.title,
+         description: data.description,
+         date: data.date,
++        updated: data.updated,
+         author: data.author,
+         tags: data.tags ?? [],
+         content,
+@@ -60,12 +62,25 @@ export function getPostBySlug(slug: string): BlogPost | null {
+     title: data.title,
+     description: data.description,
+     date: data.date,
++    updated: data.updated,
+     author: data.author,
+     tags: data.tags ?? [],
+     content,
+   };
+ }
+ 
++export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
++  return getAllPosts()
++    .filter((p) => p.slug !== post.slug)
++    .map((p) => ({
++      post: p,
++      score: p.tags.filter((tag) => post.tags.includes(tag)).length,
++    }))
++    .sort((a, b) => b.score - a.score)
++    .slice(0, limit)
++    .map(({ post }) => post);
++}
++
+ export async function markdownToHtml(markdown: string) {
+   const result = await remark().use(html).process(markdown);
+ 
+-- 
+2.43.0
+
