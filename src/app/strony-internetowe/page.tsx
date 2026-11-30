@@ -387,7 +387,6 @@ export default function WebsitesPage() {
           </h2>
           <Chat
             introMessages={[
-              "Cześć 👋",
               "Jaką stronę internetową potrzebujesz dla swojej firmy?",
             ]}
             suggestions={[

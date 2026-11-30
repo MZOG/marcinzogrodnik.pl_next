@@ -7,7 +7,7 @@ type ChatMessage = {
 
 export async function POST(req: Request) {
   try {
-    const { messages, email, phone } = await req.json();
+    const { messages, email, phone, isUpdate } = await req.json();
 
     if (!Array.isArray(messages)) {
       return NextResponse.json({ error: "Invalid messages" }, { status: 400 });
@@ -15,14 +15,14 @@ export async function POST(req: Request) {
 
     const conversation = messages
       .map((message: ChatMessage) => {
-        const author = message.role === "user" ? "Klient" : "Marcin";
+        const author = message.role === "user" ? "Klient" : "Asystent AI";
 
         return `${author}:\n${message.content}`;
       })
       .join("\n\n");
 
     const text = `
-Wpadł nowy lead 😎
+${isUpdate ? "Aktualizacja leada (klient dopisał kontakt) 🔁" : "Wpadł nowy lead 😎"}
 
 📧 Email:
 ${email || "Brak"}

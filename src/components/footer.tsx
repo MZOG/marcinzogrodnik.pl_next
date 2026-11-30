@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getAllPosts } from "@/lib/blog";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+} from "@/lib/contact";
 
 const navigation = [
   {
@@ -48,6 +53,21 @@ export function Footer() {
               Tworzę strony, aplikacje i narzędzia dopasowane do konkretnych
               potrzeb.
             </p>
+
+            <address className="mt-6 flex flex-col gap-1 text-sm not-italic">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="w-fit underline-offset-4 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <a
+                href={CONTACT_PHONE_HREF}
+                className="w-fit underline-offset-4 hover:underline"
+              >
+                {CONTACT_PHONE}
+              </a>
+            </address>
           </div>
 
           {/* NAWIGACJA */}

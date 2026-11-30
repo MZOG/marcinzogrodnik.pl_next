@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Bot, Boxes, Code2, Globe, Layers3 } from "lucide-react";
+import { ArrowUpRight, Bot, Boxes, Cable, Code2, Globe, Layers3 } from "lucide-react";
 
 const services = [
   {
@@ -43,7 +43,7 @@ const services = [
     title: "Integracje",
     description:
       "Łączenie istniejących systemów, API i usług w jeden spójny proces.",
-    icon: ArrowUpRight,
+    icon: Cable,
   },
 ];
 
@@ -77,7 +77,7 @@ export function Services() {
                 className="group bg-background p-7 transition-colors hover:bg-muted/40"
               >
                 <div className="flex items-start justify-between">
-                  <Icon className="size-5 text-muted-foreground transition-transform group-hover:scale-110" />
+                  <Icon className="size-5 text-muted-foreground" />
 
                   <span className="text-xs text-muted-foreground">
                     {service.number}

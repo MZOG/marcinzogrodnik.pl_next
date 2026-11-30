@@ -65,7 +65,7 @@ const jsonLd = {
 export default function Home() {
   return (
     <main className="min-h-dvh">
-      <div className="mx-auto grid min-h-dvh max-w-7xl pt-18 lg:grid-cols-2 lg:pt-0">
+      <div className="mx-auto grid min-h-dvh max-w-7xl grid-cols-[minmax(0,1fr)] pt-18 lg:grid-cols-2 lg:pt-0">
         <Hero />
         <Chat className="flex min-h-0 items-center px-4 pb-4 sm:px-6 lg:px-8 lg:py-12" />
       </div>

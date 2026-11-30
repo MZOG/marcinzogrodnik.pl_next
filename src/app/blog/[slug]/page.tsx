@@ -232,7 +232,6 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-5 md:mt-10">
           <Chat
             introMessages={[
-              "Cześć 👋",
               "Planujesz nową stronę albo aplikację? Opowiedz, czego potrzebujesz.",
             ]}
             suggestions={[

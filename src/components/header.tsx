@@ -45,7 +45,7 @@ export function Header() {
 
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -58,7 +58,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || menuOpen
           ? "border-b border-border/50 bg-background/80 backdrop-blur-xl"
           : "bg-transparent"
@@ -76,7 +76,7 @@ export function Header() {
         </Link>
 
         {/* DESKTOP */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -96,7 +96,7 @@ export function Header() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="lg:hidden"
           onClick={() => setMenuOpen((value) => !value)}
           aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}
           aria-expanded={menuOpen}
@@ -107,7 +107,7 @@ export function Header() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="border-t border-border/50 bg-background/80 backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/50 bg-background/80 backdrop-blur-xl lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4">
             {navigation.map((item) => (
               <Link

@@ -14,6 +14,7 @@ import {
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact";
 import { cn } from "cn";
 
 type ChatMessage = {
@@ -27,17 +28,20 @@ type ChatProps = {
   suggestions?: string[];
 };
 
-const DEFAULT_INTRO = [
-  "Cześć 👋",
-  "Co chciałbyś, żeby ta aplikacja robiła dla Twoich klientów?",
-];
+// Pierwsza wiadomość zawsze mówi wprost, że odpowiada asystent AI (AI Act, art. 50).
+const AI_DISCLOSURE =
+  "Cześć! Jestem asystentem AI Marcina. Zbiorę kilka informacji o Twoim projekcie i przekażę je Marcinowi, a on odezwie się do Ciebie osobiście.";
+
+const DEFAULT_INTRO = ["Co chcesz zbudować?"];
 
 const DEFAULT_SUGGESTIONS = [
-  "Aplikacja dla mojej firmy",
-  "Własny SaaS / startup",
-  "Panel dla klientów",
+  "Strona internetowa dla firmy",
+  "Aplikacja webowa lub panel dla klientów",
+  "Automatyzacja w mojej firmie",
   "Nie wiem jeszcze, chcę się poradzić",
 ];
+
+const CONTACT_FALLBACK = `Możesz też napisać bezpośrednio do Marcina: ${CONTACT_EMAIL} albo zadzwonić: ${CONTACT_PHONE}.`;
 
 export function Chat({
   className,
@@ -47,68 +51,37 @@ export function Chat({
   const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() =>
+    [AI_DISCLOSURE, ...introMessages].map((content) => ({
+      role: "assistant" as const,
+      content,
+    })),
+  );
   const [isTyping, setIsTyping] = useState(false);
 
-  const [leadSent, setLeadSent] = useState(false);
+  // Ostatnio wysłany zestaw danych kontaktowych, żeby nie dublować leadów.
+  const [leadSignature, setLeadSignature] = useState<string | null>(null);
   const [leadEmail, setLeadEmail] = useState<string | null>(null);
   const [leadPhone, setLeadPhone] = useState<string | null>(null);
 
-  const [introDone, setIntroDone] = useState(false);
-
-  const showSuggestions =
-  introDone && !messages.some((m) => m.role === "user");
+  const showSuggestions = !messages.some((m) => m.role === "user");
 
   useEffect(() => {
     const container = messagesContainerRef.current;
 
-    if (!container) return;
+    // Przed pierwszą wiadomością klienta nie przewijamy, żeby było widać
+    // początek rozmowy (w tym informację, że odpowiada asystent AI).
+    if (!container || !messages.some((m) => m.role === "user")) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     container.scrollTo({
       top: container.scrollHeight,
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
     });
-  }, [messages, isTyping, introDone]);
-
-  useEffect(() => {
-    const initialMessages = introMessages;
-
-    let cancelled = false;
-
-    const run = async () => {
-      for (const message of initialMessages) {
-        if (cancelled) return;
-
-        setIsTyping(true);
-
-        await new Promise((resolve) => setTimeout(resolve, 900));
-
-        if (cancelled) return;
-
-        setMessages((current) => [
-          ...current,
-          {
-            role: "assistant",
-            content: message,
-          },
-        ]);
-
-        setIsTyping(false);
-
-        await new Promise((resolve) => setTimeout(resolve, 300));
-      }
-
-      if (!cancelled) setIntroDone(true);
-    };
-
-    run();
-
-    return () => {
-      cancelled = true;
-    };
-    // Intro odtwarzamy tylko raz, przy pierwszym renderze.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [messages, isTyping]);
 
   const sendMessage = async (text?: string) => {
   const content = (text ?? input).trim();
@@ -165,9 +138,26 @@ export function Chat({
 
       const finalEmail = email || leadEmail;
       const finalPhone = phone || leadPhone;
+      const signature = `${finalEmail ?? ""}|${finalPhone ?? ""}`;
 
-      if (finalEmail && finalPhone && !leadSent) {
-        await sendLead(finalMessages, finalEmail, finalPhone);
+      // Lead idzie po pierwszym e-mailu albo telefonie, a ponownie,
+      // gdy klient dopisze drugi kontakt.
+      if ((finalEmail || finalPhone) && signature !== leadSignature) {
+        const sent = await sendLead(finalMessages, finalEmail, finalPhone, {
+          isUpdate: leadSignature !== null,
+        });
+
+        if (sent) {
+          setLeadSignature(signature);
+        } else {
+          setMessages((current) => [
+            ...current,
+            {
+              role: "assistant",
+              content: `Nie udało się przekazać Twoich danych Marcinowi z powodu błędu po naszej stronie. ${CONTACT_FALLBACK}`,
+            },
+          ]);
+        }
       }
     } catch (error) {
       console.error(error);
@@ -176,7 +166,7 @@ export function Chat({
         ...current,
         {
           role: "assistant",
-          content: "Coś poszło nie tak. Spróbuj jeszcze raz.",
+          content: `Nie udało się połączyć z asystentem, więc ta wiadomość nie dotarła. Spróbuj wysłać ją jeszcze raz za chwilę. ${CONTACT_FALLBACK}`,
         },
       ]);
     } finally {
@@ -186,9 +176,10 @@ export function Chat({
 
   const sendLead = async (
     messages: ChatMessage[],
-    email: string,
-    phone: string,
-  ) => {
+    email: string | null,
+    phone: string | null,
+    { isUpdate }: { isUpdate: boolean },
+  ): Promise<boolean> => {
     try {
       const response = await fetch("/api/lead", {
         method: "POST",
@@ -199,6 +190,7 @@ export function Chat({
           messages,
           email,
           phone,
+          isUpdate,
         }),
       });
 
@@ -206,9 +198,11 @@ export function Chat({
         throw new Error("Nie udało się wysłać leada");
       }
 
-      setLeadSent(true);
+      return true;
     } catch (error) {
       console.error("LEAD ERROR:", error);
+
+      return false;
     }
   };
 
@@ -236,11 +230,10 @@ export function Chat({
           </Avatar>
 
           <div className="flex-1">
-            <div className="text-sm font-medium">Marcin Zogrodnik</div>
+            <div className="text-sm font-medium">Asystent AI Marcina</div>
 
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              Online
+            <div className="text-xs text-muted-foreground">
+              Marcin odpisze osobiście
             </div>
           </div>
         </div>
@@ -248,6 +241,9 @@ export function Chat({
         {/* MESSAGES */}
         <div
           ref={messagesContainerRef}
+          role="log"
+          aria-live="polite"
+          aria-label="Rozmowa z asystentem AI"
           className="flex-1 overflow-y-auto px-4 py-6 sm:px-6"
         >
           <BubbleGroup>
@@ -276,19 +272,21 @@ export function Chat({
 
           {isTyping && (
             <Marker role="status" className="mt-3">
-              <MarkerContent className="shimmer">Marcin pisze...</MarkerContent>
+              <MarkerContent className="shimmer motion-reduce:animate-none">
+                Asystent pisze...
+              </MarkerContent>
             </Marker>
           )}
 
           {showSuggestions && (
-  <div className="mt-4 flex flex-wrap gap-2 pl-10 animate-in fade-in slide-in-from-bottom-1">
+  <div className="mt-4 flex flex-wrap gap-2 pl-10">
     {suggestions.map((suggestion) => (
       <Button
         key={suggestion}
         type="button"
         variant="outline"
         size="sm"
-        className="rounded-full"
+        className="h-auto min-h-8 max-w-full shrink rounded-full py-1.5 text-left whitespace-normal"
         onClick={() => sendMessage(suggestion)}
       >
         {suggestion}
@@ -305,7 +303,7 @@ export function Chat({
               e.preventDefault();
               sendMessage();
             }}
-            className="flex items-end gap-2 rounded-2xl border bg-background p-0.5"
+            className="flex items-end gap-2 rounded-2xl border bg-background p-0.5 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
           >
             <Textarea
               value={input}
@@ -316,6 +314,7 @@ export function Chat({
                   sendMessage();
                 }
               }}
+              aria-label="Twoja wiadomość"
               placeholder="Opowiedz o swoim pomyśle..."
               rows={1}
               className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-3 text-[16px] leading-6 outline-none placeholder:text-muted-foreground sm:text-sm"
@@ -323,6 +322,7 @@ export function Chat({
 
             <Button
               type="submit"
+              aria-label="Wyślij wiadomość"
               disabled={!input.trim() || isTyping}
               className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-30"
             >
