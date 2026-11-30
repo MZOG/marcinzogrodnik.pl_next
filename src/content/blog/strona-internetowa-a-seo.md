@@ -3,6 +3,7 @@ title: "Jak sprawić, żeby strona internetowa była widoczna w Google? Poradnik
 description: "Dlaczego nowej strony nie ma w Google i co zrobić, żeby klienci ją znaleźli. Praktyczne podstawy SEO dla właścicieli firm: technika, treści, wizytówka Google i linki."
 date: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - SEO
   - Strony WWW

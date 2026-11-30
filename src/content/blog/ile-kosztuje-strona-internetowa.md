@@ -4,6 +4,7 @@ description: "Od czego zależy cena strony WWW i jakie elementy mają największ
 date: "2026-09-24"
 updated: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony WWW
   - Wycena

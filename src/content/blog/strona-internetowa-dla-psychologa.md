@@ -3,6 +3,7 @@ title: "Strona internetowa dla psychologa - co powinna zawierać, żeby przycią
 description: "Jak zbudować stronę internetową gabinetu psychologicznego lub psychoterapeuty: najważniejsze sekcje, umawianie wizyt online, budowanie zaufania i widoczność w Google."
 date: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony WWW
   - Psycholog

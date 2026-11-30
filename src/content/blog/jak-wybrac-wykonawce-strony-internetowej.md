@@ -3,6 +3,7 @@ title: "Jak wybrać wykonawcę strony internetowej? 9 rzeczy, które warto spraw
 description: "Freelancer, agencja czy kreator? Sprawdź, na co zwrócić uwagę przy wyborze wykonawcy strony internetowej, jakie pytania zadać i jakich sygnałów ostrzegawczych unikać."
 date: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony WWW
   - Biznes

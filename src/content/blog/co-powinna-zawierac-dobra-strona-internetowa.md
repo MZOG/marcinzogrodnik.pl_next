@@ -4,6 +4,7 @@ description: "Praktyczny przewodnik po kluczowych elementach skutecznej witryny 
 date: "2026-10-29"
 updated: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony WWW
   - Biznes

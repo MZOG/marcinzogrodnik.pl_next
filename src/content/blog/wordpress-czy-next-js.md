@@ -3,6 +3,7 @@ title: "WordPress czy Next.js - na czym zbudować stronę firmową?"
 description: "Porównanie WordPressa i Next.js z perspektywy właściciela firmy: szybkość, SEO, edycja treści, bezpieczeństwo i koszty utrzymania. Sprawdź, co lepiej pasuje do Twojej strony."
 date: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony WWW
   - WordPress

@@ -4,6 +4,7 @@ description: "Od czego zależy czas stworzenia strony internetowej? Sprawdź, il
 date: "2026-09-25"
 updated: "2026-11-29"
 author: "Marcin Zogrodnik"
+published: true
 tags:
   - Strony internetowe
   - Next.js

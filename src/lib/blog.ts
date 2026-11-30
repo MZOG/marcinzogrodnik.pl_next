@@ -14,8 +14,14 @@ export type BlogPost = {
   updated?: string;
   author: string;
   tags: string[];
+  published: boolean;
   content: string;
 };
+
+// Post jest widoczny tylko gdy ma `published: true` we frontmatterze.
+function isPublished(data: Record<string, unknown>): boolean {
+  return data.published === true;
+}
 
 export function getAllPosts(): BlogPost[] {
   if (!fs.existsSync(postsDirectory)) {
@@ -41,9 +47,11 @@ export function getAllPosts(): BlogPost[] {
         updated: data.updated,
         author: data.author,
         tags: data.tags ?? [],
+        published: isPublished(data),
         content,
       };
     })
+    .filter((post) => post.published)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
@@ -57,6 +65,10 @@ export function getPostBySlug(slug: string): BlogPost | null {
   const fileContent = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContent);
 
+  if (!isPublished(data)) {
+    return null;
+  }
+
   return {
     slug,
     title: data.title,
@@ -65,6 +77,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     updated: data.updated,
     author: data.author,
     tags: data.tags ?? [],
+    published: true,
     content,
   };
 }
