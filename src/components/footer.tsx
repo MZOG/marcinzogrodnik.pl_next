@@ -54,6 +54,10 @@ export function Footer() {
               potrzeb.
             </p>
 
+            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+              Katowice i cały Śląsk, zdalnie w całej Polsce.
+            </p>
+
             <address className="mt-6 flex flex-col gap-1 text-sm not-italic">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}

@@ -23,6 +23,20 @@ function isPublished(data: Record<string, unknown>): boolean {
   return data.published === true;
 }
 
+// `updated` liczy się tylko wtedy, gdy jest późniejsze niż data publikacji
+// (np. wpis opublikowany z kolejki dostaje nową `date`).
+function parseUpdated(data: Record<string, unknown>): string | undefined {
+  const date = String(data.date ?? "");
+  const updated = data.updated ? String(data.updated) : undefined;
+
+  return updated && updated > date ? updated : undefined;
+}
+
+// Data ostatniej zmiany wpisu: aktualizacja albo publikacja.
+export function getLastModified(post: BlogPost): string {
+  return post.updated ?? post.date;
+}
+
 export function getAllPosts(): BlogPost[] {
   if (!fs.existsSync(postsDirectory)) {
     return [];
@@ -44,7 +58,7 @@ export function getAllPosts(): BlogPost[] {
         title: data.title,
         description: data.description,
         date: data.date,
-        updated: data.updated,
+        updated: parseUpdated(data),
         author: data.author,
         tags: data.tags ?? [],
         published: isPublished(data),
@@ -74,7 +88,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     title: data.title,
     description: data.description,
     date: data.date,
-    updated: data.updated,
+    updated: parseUpdated(data),
     author: data.author,
     tags: data.tags ?? [],
     published: true,

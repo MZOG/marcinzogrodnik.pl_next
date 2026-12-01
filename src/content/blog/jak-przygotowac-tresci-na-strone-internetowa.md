@@ -1,9 +1,9 @@
 ---
 title: "Jak przygotować treści na stronę internetową? Poradnik przed startem projektu"
 description: "Teksty, zdjęcia, oferta i cennik - co przygotować przed rozpoczęciem prac nad stroną, żeby projekt poszedł szybciej, a strona lepiej sprzedawała. Praktyczna checklista."
-date: "2026-12-03"
+date: "2026-12-01"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Treści

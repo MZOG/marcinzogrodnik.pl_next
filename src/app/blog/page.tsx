@@ -60,6 +60,17 @@ export default function BlogPage() {
                     <time dateTime={post.date}>
                       {new Date(post.date).toLocaleDateString("pl-PL")}
                     </time>
+                    {post.updated && (
+                      <>
+                        <span className="text-border">·</span>
+                        <span>
+                          zaktualizowano{" "}
+                          <time dateTime={post.updated}>
+                            {new Date(post.updated).toLocaleDateString("pl-PL")}
+                          </time>
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
 

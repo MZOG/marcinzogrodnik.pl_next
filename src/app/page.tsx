@@ -4,6 +4,7 @@ import { Services } from "@/components/services";
 import { Process } from "@/components/process";
 import { Testimonials } from "@/components/testimonials";
 import { FinalCta } from "@/components/final-cta";
+import { AREA_SERVED, BASE_CITY, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact";
 
 const siteUrl = "https://marcinzogrodnik.pl";
 
@@ -38,7 +39,15 @@ const jsonLd = {
       name: "Marcin Zogrodnik - tworzenie stron internetowych i aplikacji",
       url: siteUrl,
       founder: { "@id": `${siteUrl}/#person` },
-      areaServed: { "@type": "Country", name: "Polska" },
+      areaServed: AREA_SERVED,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: BASE_CITY,
+        addressRegion: "śląskie",
+        addressCountry: "PL",
+      },
+      email: CONTACT_EMAIL,
+      telephone: `+48 ${CONTACT_PHONE}`,
       inLanguage: "pl-PL",
       hasOfferCatalog: {
         "@type": "OfferCatalog",

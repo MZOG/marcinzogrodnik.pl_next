@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
 
 import { Chat } from "@/components/chat";
+import { AREA_SERVED } from "@/lib/contact";
 import { getAllPosts } from "@/lib/blog";
 
 const SITE_URL = "https://marcinzogrodnik.pl";
@@ -110,6 +111,11 @@ const faq = [
       "Tak, jeśli tego potrzebujesz. Mogę podpiąć prosty panel do edycji tekstów, zdjęć i wpisów na blogu.",
   },
   {
+    question: "Czy robisz strony tylko dla firm z Katowic?",
+    answer:
+      "Nie. Mieszkam w Katowicach i najczęściej pracuję z firmami ze Śląska (Katowice, Gliwice, Zabrze, Tychy, Sosnowiec, Chorzów i okolice), ale dla firm z innych miast w Polsce robię strony zdalnie, na tych samych zasadach.",
+  },
+  {
     question: "Czy pomagasz po uruchomieniu strony?",
     answer:
       "Tak. Po starcie strony pomagam w poprawkach, aktualizacjach i dalszym rozwoju. Masz bezpośredni kontakt ze mną, bez pośredników.",
@@ -127,7 +133,7 @@ const jsonLd = {
       description,
       url: PAGE_URL,
       provider: { "@id": `${SITE_URL}/#person` },
-      areaServed: { "@type": "Country", name: "Polska" },
+      areaServed: AREA_SERVED,
     },
     {
       "@type": "FAQPage",
@@ -167,6 +173,12 @@ export default function WebsitesPage() {
           Projektuję i koduję szybkie strony internetowe dla firm, specjalistów
           i usługodawców. Bez szablonowego wyglądu, bez pośredników - pracujesz
           bezpośrednio z programistą z ponad 9-letnim doświadczeniem.
+        </p>
+
+        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+          Działam z Katowic i pracuję z firmami z całego Śląska - z Gliwic,
+          Zabrza, Tych, Sosnowca czy Chorzowa. Dla firm z innych miast w Polsce
+          robię strony zdalnie, na tych samych zasadach.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

@@ -178,11 +178,11 @@ export default async function BlogPostPage({ params }: Props) {
               })}
             </time>
 
-            {post.updated && post.updated !== post.date && (
+            {post.updated && (
               <>
                 <span className="text-border">·</span>
                 <span>
-                  aktualizacja:{" "}
+                  zaktualizowano{" "}
                   <time dateTime={post.updated}>
                     {new Date(post.updated).toLocaleDateString("pl-PL", {
                       day: "numeric",
