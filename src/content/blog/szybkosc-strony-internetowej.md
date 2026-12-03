@@ -1,9 +1,9 @@
 ---
 title: "Szybkość strony internetowej - dlaczego ma znaczenie i jak ją sprawdzić?"
 description: "Jak szybkość ładowania strony wpływa na klientów i pozycję w Google, czym są Core Web Vitals i jak samodzielnie sprawdzić, czy Twoja strona nie jest za wolna."
-date: "2026-12-07"
+date: "2026-12-03"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - SEO
