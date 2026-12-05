@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa dla fizjoterapeuty - jak przyciągnąć pacjentów z Google?"
 description: "Co powinna zawierać strona gabinetu fizjoterapii: opis zabiegów, cennik, rezerwacja wizyt online i lokalne SEO. Praktyczny przewodnik dla fizjoterapeutów i gabinetów rehabilitacji."
-date: "2026-12-10"
+date: "2026-12-05"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Fizjoterapeuta
