@@ -1,9 +1,9 @@
 ---
 title: "Utrzymanie strony internetowej - co obejmuje i ile kosztuje?"
 description: "Domena, hosting, aktualizacje, kopie zapasowe i bezpieczeństwo. Sprawdź, jakie koszty generuje strona po uruchomieniu i co dzieje się, gdy nikt o nią nie dba."
-date: "2026-12-14"
+date: "2026-12-07"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Wycena
