@@ -1,0 +1,49 @@
+# Historia zmian wprowadzonych przez Claude
+
+Każda zmiana zrobiona przez Claude (sesja lokalna w Claude Code albo zaplanowane zadanie w chmurze) jest tu dopisywana **na górze listy**, z datą (Europe/Warsaw), źródłem i opisem: co zostało zrobione i dlaczego.
+
+Format wpisu:
+
+```
+## RRRR-MM-DD - krótki tytuł
+Źródło: sesja lokalna | zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- co zostało zmienione (pliki, wpisy, decyzje)
+- kontekst / powód
+```
+
+---
+
+## 2026-12-08 - Wpisy o AI i automatyzacjach, wpisy o miastach Śląska, plik CHANGES.md
+Źródło: sesja lokalna
+- Dodano do kolejki 4 wpisy o AI i automatyzacjach (`published: false`):
+  - 26.12 `asystent-ai-na-stronie-internetowej` - asystent AI na stronie firmy, granice, RODO, wdrożenie,
+  - 30.12 `automatyzacja-w-malej-firmie` - 7 zadań do automatyzacji w małej firmie,
+  - 01.01 `widocznosc-firmy-w-chatgpt-i-wyszukiwarkach-ai` - widoczność w ChatGPT/Perplexity/Google AI, dane strukturalne, llms.txt,
+  - 05.01 `ai-na-stronie-internetowej-zastosowania` - 6 zastosowań AI na stronie firmy.
+- Dodano 2 wpisy lokalne (tag „Śląsk”), każdy z innym tematem:
+  - 28.12 `strona-internetowa-gliwice-firma-b2b` - strona firmy B2B z Gliwic,
+  - 03.01 `strona-internetowa-tychy-rezerwacje-online` - rezerwacje online dla usługodawcy z Tychów.
+- Daty ułożone tak, żeby zachować zasadę „co 3. wpis lokalny” i żeby żaden wpis nie linkował do wpisu publikowanego później.
+- Zaktualizowano zaplanowane zadanie w chmurze (publikacja co 2 dni + uzupełnianie kolejki):
+  - w każdej nowej partii są wpisy o AI/automatyzacjach na aktualne tematy (agent sprawdza w sieci, co jest na czasie),
+  - wpisy lokalne dotyczą kolejnych konkretnych miast Śląska, których jeszcze nie opisano,
+  - każde uruchomienie dopisuje wpis do tego pliku.
+- Dodano `CLAUDE.md` z zasadami pracy przy blogu i obowiązkiem prowadzenia tego pliku.
+- Powód: rozszerzenie bloga o usługi AI i automatyzacji oraz lepsze lokalne SEO na Śląsku.
+
+## 2026-12-07 - Publikacja wpisu utrzymanie-strony-internetowej
+Źródło: zadanie w chmurze (commit 6a7603d)
+
+## 2026-12-05 - 5 nowych wpisów w kolejce
+Źródło: zadanie w chmurze (commit 65f1d16)
+- `strona-internetowa-katowice`, `strona-internetowa-dla-prawnika`, `jak-zwiekszyc-liczbe-zapytan-ze-strony-internetowej`, `lokalne-seo-dla-firm-na-slasku`, `strona-internetowa-dla-ksiegowego`.
+
+## 2026-12-05 - Publikacja wpisu strona-internetowa-dla-fizjoterapeuty
+Źródło: zadanie w chmurze (commit e371d8c)
+
+## 2026-12-03 - Publikacja wpisu szybkosc-strony-internetowej
+Źródło: zadanie w chmurze (commit ca1b2bc)
+
+## 2026-11-29 - SEO: podstrona /strony-internetowe, schema, linkowanie wewnętrzne, 4 nowe wpisy
+Źródło: sesja (commit ff74e70)
+- Podstrona `/strony-internetowe`, H1 z frazą, dane strukturalne, linkowanie wewnętrzne, 4 nowe wpisy na blogu.
