@@ -1,6 +1,6 @@
-import Link from "next/link";
-import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Poradniki o stronach internetowych i aplikacjach",
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
     "Praktyczne poradniki o tworzeniu stron internetowych, aplikacji i produktów cyfrowych. Sprawdź koszty, czas realizacji i dobre praktyki.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Poradniki o stronach internetowych i aplikacjach | Marcin Zogrodnik",
+    title:
+      "Poradniki o stronach internetowych i aplikacjach | Marcin Zogrodnik",
     description:
       "Praktyczne poradniki o tworzeniu stron internetowych, aplikacji i produktów cyfrowych.",
     url: "/blog",
@@ -44,13 +45,13 @@ export default function BlogPage() {
               href={`/blog/${post.slug}`}
               className="group bg-white/90 block border-b border-border py-8 transition-colors hover:bg-muted/10 lg:py-10 hover:backdrop-blur-sm"
             >
-              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center px-10 ">
+              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center md:px-10 ">
                 <div className="max-w-3xl">
-                  <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+                  <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl leading-6">
                     {post.title}
                   </h2>
 
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
+                  <p className="mt-3 leading-6 text-muted-foreground sm:text-base">
                     {post.description}
                   </p>
 

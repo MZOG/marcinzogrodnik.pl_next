@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import {
@@ -94,8 +94,18 @@ export default async function BlogPostPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Strona główna",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
       { "@type": "ListItem", position: 3, name: post.title, item: url },
     ],
   };
@@ -206,6 +216,7 @@ export default async function BlogPostPage({ params }: Props) {
             prose-a:text-foreground
             prose-a:underline
             prose-strong:text-foreground
+            text-base leading-6
           "
           dangerouslySetInnerHTML={{ __html: content }}
         />
@@ -214,7 +225,7 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="text-sm font-medium text-muted-foreground">
             Potrzebujesz strony dla swojej firmy?
           </p>
-          <p className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
+          <p className="mt-2 text-xl md:text-2xl font-semibold tracking-[-0.02em]">
             Zaprojektuję i zakoduję ją dla Ciebie.
           </p>
           <p className="mt-3 leading-7 text-muted-foreground">
