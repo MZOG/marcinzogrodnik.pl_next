@@ -13,6 +13,10 @@ Format wpisu:
 
 ---
 
+## 2026-12-08 - Usunięcie szkicu 10-lat-doswiadczenia-jako-programista-co-dalej
+Źródło: sesja lokalna
+- Usunięto na prośbę Marcina niezacommitowany szkic `src/content/blog/10-lat-doswiadczenia-jako-programista-co-dalej.md` (nigdy nie był w repozytorium ani opublikowany).
+
 ## 2026-12-08 - Wpisy o AI i automatyzacjach, wpisy o miastach Śląska, plik CHANGES.md
 Źródło: sesja lokalna
 - Dodano do kolejki 4 wpisy o AI i automatyzacjach (`published: false`):
