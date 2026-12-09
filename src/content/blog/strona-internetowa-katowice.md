@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa Katowice - jak wyróżnić firmę na tle konkurencji w dużym mieście?"
 description: "Szukasz strony internetowej w Katowicach? Sprawdź, jak firma z dużej aglomeracji może wyróżnić się w Google i u klientów, i na co zwrócić uwagę przy wyborze wykonawcy."
-date: "2026-12-16"
+date: "2026-12-09"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Śląsk

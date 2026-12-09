@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-09 - Publikacja wpisu strona-internetowa-katowice
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `strona-internetowa-katowice` (typ L): `published: true`, data zmieniona z 2026-12-16 na 2026-12-09.
+- Powód: najstarszy wpis w kolejce; w kolejce zostało 10 wpisów, więc uzupełnianie nie było potrzebne.
+
 ## 2026-12-08 - Usunięcie szkicu 10-lat-doswiadczenia-jako-programista-co-dalej
 Źródło: sesja lokalna
 - Usunięto na prośbę Marcina niezacommitowany szkic `src/content/blog/10-lat-doswiadczenia-jako-programista-co-dalej.md` (nigdy nie był w repozytorium ani opublikowany).
