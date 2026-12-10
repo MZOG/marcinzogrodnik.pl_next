@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-10 - Czytelniejsze opinie klientów
+Źródło: sesja lokalna
+- `src/components/testimonials.tsx`: treść opinii w kolorze tekstu głównego (#F1F3F7) zamiast szarego i większa czcionka (16 px na telefonie, 17 px od 640 px). Zmiana działa na stronie głównej i na `/opinie`.
+- Powód: prośba Marcina, szary tekst zlewał się z tłem kafelka.
+
 ## 2026-12-10 - Kafelki na liście bloga, badge „Nowy”
 Źródło: sesja lokalna
 - `src/components/blog-list.tsx`: wpisy jako kafelki (karta z tagami, tytułem, opisem, datą i „Czytaj →”). Pierwszy kafelek na każdej stronie jest szeroki, pozostałe 4 w siatce 2×2 (na telefonie jedna kolumna).

@@ -36,7 +36,7 @@ export function TestimonialsGrid() {
           key={testimonial.name}
           className="flex flex-col rounded-xl border bg-card p-6 sm:p-7"
         >
-          <blockquote className="flex-1 bg-transparent py-0 text-[15px] leading-7 text-muted-foreground">
+          <blockquote className="flex-1 bg-transparent py-0 text-base leading-[1.7] text-foreground sm:text-[17px]">
             “{testimonial.quote}”
           </blockquote>
 
