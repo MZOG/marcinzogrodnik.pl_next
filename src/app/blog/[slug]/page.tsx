@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { Breadcrumbs } from "@/components/page-sections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -131,37 +133,29 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className="min-h-dvh">
-      <article className="mx-auto max-w-3xl px-6 py-32">
+      <article className="mx-auto max-w-3xl px-6 pt-28 pb-16 sm:px-8 sm:pt-32 sm:pb-24">
         <header>
-          <nav
-            aria-label="Okruszki"
-            className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
-          >
-            <Link href="/" className="hover:text-foreground">
-              Strona główna
-            </Link>
-            <span className="text-border">/</span>
-            <Link href="/blog" className="hover:text-foreground">
-              Blog
-            </Link>
-          </nav>
+          <Breadcrumbs
+            current={post.title}
+            parents={[{ label: "Blog", href: "/blog" }]}
+          />
 
           <div className="flex flex-wrap items-center gap-2">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-white border border-border px-3 py-1 text-xs text-muted-foreground"
+                className="rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <h1 className="mt-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-8 text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08] lg:text-6xl">
             {post.title}
           </h1>
 
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             {post.description}
           </p>
 
@@ -210,11 +204,11 @@ export default async function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: content }}
         />
 
-        <aside className="mt-16 rounded-2xl border bg-white p-7">
+        <aside className="mt-16 rounded-xl border bg-card p-6 sm:p-7">
           <p className="text-sm font-medium text-muted-foreground">
             Potrzebujesz strony dla swojej firmy?
           </p>
-          <p className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
+          <p className="mt-2 text-2xl font-medium tracking-[-0.03em]">
             Zaprojektuję i zakoduję ją dla Ciebie.
           </p>
           <p className="mt-3 leading-7 text-muted-foreground">
@@ -223,7 +217,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
           <Link
             href="/strony-internetowe"
-            className="mt-5 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
+            className="mt-5 inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
             Tworzenie stron internetowych
           </Link>
@@ -245,7 +239,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         {related.length > 0 && (
           <section className="mt-20 border-t pt-10">
-            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
+            <h2 className="text-2xl font-medium tracking-[-0.03em]">
               Przeczytaj również
             </h2>
             <div className="mt-6 grid gap-4">
@@ -253,10 +247,10 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={item.slug}
                   href={`/blog/${item.slug}`}
-                  className="rounded-xl border bg-white p-5 transition-colors hover:bg-muted/20"
+                  className="rounded-xl border bg-card p-5 transition-colors hover:bg-muted/60"
                 >
                   <h3 className="font-medium">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </Link>

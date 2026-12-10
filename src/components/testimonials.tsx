@@ -1,4 +1,7 @@
-const testimonials = [
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+export const testimonials = [
   {
     quote:
       "Marcin wykazał się doskonałą znajomością narzędzi takich jak React, Next.js, JavaScript oraz innych technologii natywnych dla przeglądarek, CraftCMS, Builder.io i Vercel. Jego umiejętności programistyczne są na najwyższym poziomie, a pisanie zoptymalizowanego kodu pod kątem performance'u i accessibility nie stanowiło dla niego żadnego problemu.",
@@ -25,44 +28,58 @@ const testimonials = [
   },
 ];
 
+export function TestimonialsGrid() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {testimonials.map((testimonial) => (
+        <article
+          key={testimonial.name}
+          className="flex flex-col rounded-xl border bg-card p-6 sm:p-7"
+        >
+          <blockquote className="flex-1 bg-transparent py-0 text-[15px] leading-7 text-muted-foreground">
+            “{testimonial.quote}”
+          </blockquote>
+
+          <div className="mt-8 border-t pt-5">
+            <div className="font-medium">{testimonial.name}</div>
+
+            <div className="mt-1 text-sm text-muted-foreground">
+              {testimonial.role}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function Testimonials() {
   return (
     <section className="border-t" id="testimonials">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
+      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="max-w-2xl">
-          <p className="mb-4 text-sm font-medium text-muted-foreground">
-            Opinie
-          </p>
+          <p className="mb-4 text-sm font-medium text-primary">Opinie</p>
 
-          <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+          <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
             Nie musisz wierzyć mi na słowo.
           </h2>
 
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Kilka słów od osób i firm, z którymi miałem okazję współpracować.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-4 md:grid-cols-2">
-          {testimonials.map((testimonial) => (
-            <article
-              key={testimonial.name}
-              className="flex flex-col rounded-2xl border bg-card p-7"
-            >
-              <blockquote className="flex-1 bg-transparent py-0 text-[15px] leading-7 text-muted-foreground">
-                “{testimonial.quote}”
-              </blockquote>
-
-              <div className="mt-8 border-t pt-5">
-                <div className="font-medium">{testimonial.name}</div>
-
-                <div className="mt-1 text-sm text-muted-foreground">
-                  {testimonial.role}
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="mt-10 sm:mt-16">
+          <TestimonialsGrid />
         </div>
+
+        <Link
+          href="/opinie"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Wszystkie opinie
+          <ArrowRight className="size-4" />
+        </Link>
       </div>
     </section>
   );

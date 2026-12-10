@@ -13,20 +13,20 @@ const navigation = [
     href: "/",
   },
   {
-    label: "Usługi",
-    href: "/#services",
-  },
-  {
     label: "Strony internetowe",
     href: "/strony-internetowe",
   },
   {
+    label: "Usługi",
+    href: "/uslugi",
+  },
+  {
     label: "Proces",
-    href: "/#process",
+    href: "/proces",
   },
   {
     label: "Opinie",
-    href: "/#testimonials",
+    href: "/opinie",
   },
   {
     label: "Blog",
@@ -60,14 +60,14 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || menuOpen
-          ? "border-b border-border/50 bg-background/80 backdrop-blur-xl"
+          ? "border-b border-border bg-background/95 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-12">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Marcin Zogrodnik" onClick={closeMenu}>
           <Image
-            src="/mz-logo.svg"
+            src="/mz-logo-dark.svg"
             alt="Marcin Zogrodnik"
             width={36}
             height={36}
@@ -87,7 +87,7 @@ export function Header() {
             </Link>
           ))}
 
-          <Button asChild className="rounded-full">
+          <Button asChild>
             <Link href="/#chat">Opowiedz o pomyśle</Link>
           </Button>
         </nav>
@@ -107,8 +107,8 @@ export function Header() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="border-t border-border/50 bg-background/80 backdrop-blur-xl lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4">
+        <div className="border-t border-border bg-background lg:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col px-6 py-4 sm:px-8">
             {navigation.map((item) => (
               <Link
                 key={item.href}

@@ -1,14 +1,14 @@
 export function Hero() {
   return (
-    <section className="flex flex-col justify-center px-6 py-8 lg:px-12 xl:px-20">
-      <h1 className="mb-5 max-w-xl text-sm font-medium text-muted-foreground">
+    <section className="flex flex-col justify-center py-8 lg:py-12">
+      <h1 className="mb-5 max-w-xl text-sm font-medium text-primary">
         Tworzenie stron internetowych i aplikacji na zamówienie
       </h1>
 
-      <p className="max-w-xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+      <p className="max-w-xl text-[2.75rem] leading-[1.05] font-medium tracking-[-0.045em] sm:text-6xl lg:text-7xl">
         Masz pomysł?
         <br />
-        <span className="shimmer motion-reduce:animate-none">Zbudujmy go.</span>
+        <span className="text-primary">Zbudujmy go.</span>
       </p>
 
       <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground lg:text-lg lg:leading-8">
