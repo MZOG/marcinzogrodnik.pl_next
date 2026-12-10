@@ -13,6 +13,16 @@ Format wpisu:
 
 ---
 
+## 2026-12-10 - Ciemny motyw, Manrope, podstrony /uslugi, /proces, /opinie, okruszki
+Źródło: sesja lokalna
+- Ciemny wygląd inspirowany 7apps.pl: granatowa czerń #11151C, karty #171D27, tekst #F1F3F7, akcent #A9BBDF (`globals.css`), font Manrope (`layout.tsx`), wariant logo na ciemne tło `public/mz-logo-dark.svg` (jasna część zamiast granatowej, niebieska bez zmian).
+- Telefony: równe marginesy (24/32/48 px) we wszystkich sekcjach, mniejsze nagłówki i odstępy, scroll-margin pod przypiętym nagłówkiem, poprawione pole czatu (jedno tło, czytelny wyłączony przycisk).
+- Nowe podstrony `/uslugi`, `/proces`, `/opinie` z tymi samymi tekstami co sekcje na stronie głównej plus treści pod SEO lokalne (Katowice, Śląsk), FAQ i dane strukturalne; menu prowadzi do podstron zamiast kotwic, sekcje na stronie głównej linkują do podstron. Zaktualizowane `sitemap.ts` i `llms.txt`.
+- Okruszki na wszystkich podstronach (wpis bloga: Strona główna / Blog / tytuł), wspólny komponent `components/page-sections.tsx`.
+- `.unslop-anything/` dodane do `.gitignore`.
+- Merge z main: zachowane poprawki rozmiarów tekstu z commita „ui fixes”.
+- Powód: prośba Marcina o ciemny wygląd, lepszą czytelność na telefonach i osobne podstrony pod SEO. Wpis dopisany osobnym commitem po merge'u (zasada z CLAUDE.md pojawiła się w main w trakcie pracy).
+
 ## 2026-12-09 - Publikacja wpisu strona-internetowa-katowice
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `strona-internetowa-katowice` (typ L): `published: true`, data zmieniona z 2026-12-16 na 2026-12-09.
