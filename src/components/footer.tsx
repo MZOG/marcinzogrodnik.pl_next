@@ -11,7 +11,7 @@ import {
 const navigation = [
   {
     label: "Usługi",
-    href: "/#services",
+    href: "/uslugi",
   },
   {
     label: "Strony internetowe",
@@ -19,11 +19,11 @@ const navigation = [
   },
   {
     label: "Proces",
-    href: "/#process",
+    href: "/proces",
   },
   {
     label: "Opinie",
-    href: "/#testimonials",
+    href: "/opinie",
   },
   {
     label: "Blog",
@@ -35,26 +35,26 @@ export function Footer() {
   const posts = getAllPosts().slice(0, 5);
 
   return (
-    <footer className="border-t border-border bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20">
+    <footer className="border-t border-border bg-card">
+      <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_1.5fr] lg:gap-20">
           {/* LOGO */}
           <div>
             <Link href="/" aria-label="Marcin Zogrodnik">
               <Image
-                src="/mz-logo.svg"
+                src="/mz-logo-dark.svg"
                 alt="Marcin Zogrodnik"
                 width={44}
                 height={44}
               />
             </Link>
 
-            <p className="mt-6 max-w-xs text-sm leading-6 text-muted-foreground">
+            <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-muted-foreground">
               Tworzę strony, aplikacje i narzędzia dopasowane do konkretnych
               potrzeb.
             </p>
 
-            <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+            <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-muted-foreground">
               Katowice i cały Śląsk, zdalnie w całej Polsce.
             </p>
 

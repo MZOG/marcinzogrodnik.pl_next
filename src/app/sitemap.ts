@@ -27,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...["uslugi", "proces", "opinie"].map((path) => ({
+      url: `${BASE_URL}/${path}`,
+      changeFrequency: "monthly" as const,
+      priority: path === "uslugi" ? 0.9 : 0.6,
+    })),
     {
       url: `${BASE_URL}/blog`,
       lastModified: latestPost,

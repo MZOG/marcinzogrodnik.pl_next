@@ -1,6 +1,12 @@
 import { getAllPosts } from "@/lib/blog";
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  Breadcrumbs,
+  JsonLd,
+  SITE_URL,
+  breadcrumbJsonLd,
+} from "@/components/page-sections";
 
 export const metadata: Metadata = {
   title: "Poradniki o stronach internetowych i aplikacjach",
@@ -22,17 +28,17 @@ export default function BlogPage() {
 
   return (
     <main className="min-h-dvh">
-      <div className="mx-auto max-w-7xl px-6 py-32 lg:px-12">
+      <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 sm:px-8 sm:pt-32 sm:pb-24 lg:px-12">
         <div className="mb-16 max-w-2xl">
-          <p className="mb-4 text-sm text-muted-foreground">Blog</p>
+          <Breadcrumbs current="Blog" />
 
-          <h1 className="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
+          <h1 className="text-[2.5rem] leading-[1.08] font-medium tracking-[-0.045em] sm:text-6xl">
             Wiedza, pomysły
             <br />
             <span className="text-muted-foreground">i doświadczenie.</span>
           </h1>
 
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Kilka rzeczy, które mogą pomóc Ci lepiej zaplanować i zrealizować
             swój cyfrowy produkt.
           </p>
@@ -43,9 +49,9 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group bg-white/90 block border-b border-border py-8 transition-colors hover:bg-muted/10 lg:py-10 hover:backdrop-blur-sm"
+              className="group block border-b border-border py-8 transition-colors hover:bg-card lg:py-10"
             >
-              <article className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center md:px-10 ">
+              <article className="grid gap-6 md:px-10 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div className="max-w-3xl">
                   <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl leading-6">
                     {post.title}
@@ -79,7 +85,7 @@ export default function BlogPage() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-white border border-border px-3 py-1 text-xs text-muted-foreground"
+                      className="rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -90,6 +96,7 @@ export default function BlogPage() {
           ))}
         </div>
       </div>
+      <JsonLd data={breadcrumbJsonLd("Blog", `${SITE_URL}/blog`)} />
     </main>
   );
 }

@@ -30,12 +30,16 @@ export function GET() {
 
 ## Usługi
 
+Pełna lista: ${SITE_URL}/uslugi
+
 - [Tworzenie stron internetowych](${SITE_URL}/strony-internetowe): strony firmowe, landing page i strony dla specjalistów (np. gabinetów). Indywidualny projekt, Next.js lub WordPress, responsywność, szybkie ładowanie, podstawowe SEO, wdrożenie i wsparcie po starcie.
-- [Aplikacje webowe na zamówienie](${SITE_URL}/#services): dedykowane aplikacje, panele dla klientów i systemy wewnętrzne.
-- [Automatyzacje i integracje](${SITE_URL}/#services): łączenie systemów, API i automatyzacja powtarzalnych zadań.
-- [MVP dla startupów](${SITE_URL}/#services): pierwsza wersja produktu do sprawdzenia pomysłu.
+- [Aplikacje webowe na zamówienie](${SITE_URL}/uslugi): dedykowane aplikacje, panele dla klientów i systemy wewnętrzne.
+- [Automatyzacje i integracje](${SITE_URL}/uslugi): łączenie systemów, API i automatyzacja powtarzalnych zadań.
+- [MVP dla startupów](${SITE_URL}/uslugi): pierwsza wersja produktu do sprawdzenia pomysłu.
 
 ## Jak wygląda współpraca
+
+Szczegóły: ${SITE_URL}/proces
 
 1. Rozmowa o pomyśle (przez czat na stronie, e-mail lub telefon).
 2. Ustalenie zakresu i wstępna wycena.
@@ -49,7 +53,7 @@ Cena zależy od zakresu projektu i jest ustalana indywidualnie.
 - E-mail: ${CONTACT_EMAIL}
 - Telefon: ${CONTACT_PHONE}
 - Czat na stronie: ${SITE_URL}/#chat (odpowiada asystent AI, Marcin odpisuje osobiście)
-- [Opinie klientów](${SITE_URL}/#testimonials)
+- [Opinie klientów](${SITE_URL}/opinie)
 
 ## Blog (poradniki dla firm zamawiających stronę)
 

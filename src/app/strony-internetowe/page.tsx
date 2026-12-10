@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
 
 import { Chat } from "@/components/chat";
+import { Breadcrumbs } from "@/components/page-sections";
 import { AREA_SERVED } from "@/lib/contact";
 import { getAllPosts } from "@/lib/blog";
 
@@ -160,16 +161,17 @@ export default function WebsitesPage() {
   return (
     <main className="min-h-dvh">
       {/* HERO */}
-      <section className="mx-auto max-w-7xl px-6 pt-32 pb-24 lg:px-12 xl:px-20">
-        <p className="mb-4 text-sm font-medium text-muted-foreground">
+      <section className="mx-auto max-w-7xl px-6 pt-28 pb-16 sm:px-8 sm:pt-32 sm:pb-24 lg:px-12">
+        <Breadcrumbs current="Strony internetowe" />
+        <p className="mb-4 text-sm font-medium text-primary">
           Strony internetowe
         </p>
 
-        <h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
+        <h1 className="max-w-4xl text-[2.5rem] leading-[1.08] font-medium tracking-[-0.045em] sm:text-6xl">
           Tworzenie stron internetowych, które pracują na Twoją firmę.
         </h1>
 
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           Projektuję i koduję szybkie strony internetowe dla firm, specjalistów
           i usługodawców. Bez szablonowego wyglądu, bez pośredników - pracujesz
           bezpośrednio z programistą z ponad 9-letnim doświadczeniem.
@@ -184,13 +186,13 @@ export default function WebsitesPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#chat"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
+            className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
             Wyceń swoją stronę
           </a>
           <Link
-            href="/#testimonials"
-            className="inline-flex h-11 items-center gap-2 rounded-full border px-6 text-sm font-medium transition-colors hover:bg-muted/40"
+            href="/opinie"
+            className="inline-flex h-11 items-center gap-2 rounded-md border px-6 text-sm font-medium transition-colors hover:bg-card"
           >
             Zobacz opinie klientów
           </Link>
@@ -199,15 +201,15 @@ export default function WebsitesPage() {
 
       {/* CO DOSTAJESZ */}
       <section className="border-t">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:px-12 xl:px-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-12 lg:px-12">
           <div>
-            <p className="mb-4 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-primary">
               Co dostajesz
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
               Strona gotowa do pozyskiwania klientów.
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Ładna strona to za mało. Dobra strona firmowa szybko się ładuje,
               jasno komunikuje ofertę i prowadzi odwiedzającego do kontaktu.
               Więcej o tym piszę w artykule{" "}
@@ -225,7 +227,7 @@ export default function WebsitesPage() {
             {included.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-xl border bg-white p-4 text-[15px] leading-6"
+                className="flex items-start gap-3 rounded-xl border bg-card p-4 text-[15px] leading-6"
               >
                 <Check className="mt-0.5 size-4 shrink-0" />
                 {item}
@@ -237,23 +239,23 @@ export default function WebsitesPage() {
 
       {/* RODZAJE */}
       <section className="border-t">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
           <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-primary">
               Rodzaje stron
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
               Jaką stronę potrzebujesz?
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2">
+          <div className="mt-10 grid sm:mt-16 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
             {types.map((type) => (
-              <div key={type.title} className="bg-background p-7">
+              <div key={type.title} className="bg-background p-6 sm:p-7">
                 <h3 className="text-lg font-medium tracking-tight">
                   {type.title}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                   {type.description}
                 </p>
               </div>
@@ -264,15 +266,15 @@ export default function WebsitesPage() {
 
       {/* TECHNOLOGIE */}
       <section className="border-t">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
           <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-primary">
               Technologie
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
               Next.js lub WordPress - dobrane do celu.
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Strony w Next.js są bardzo szybkie, bezpieczne i świetnie radzą
               sobie w Google. WordPress daje wygodny panel i ogromny wybór
               wtyczek. Na co dzień pracuję z React, Next.js, TypeScript
@@ -292,15 +294,15 @@ export default function WebsitesPage() {
 
       {/* PROCES */}
       <section className="border-t">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
           <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-primary">
               Jak pracuję
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
               Od rozmowy do gotowej strony.
             </h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Szczegóły terminów opisuję w artykule{" "}
               <Link
                 href="/blog/ile-trwa-stworzenie-strony-internetowej"
@@ -312,16 +314,16 @@ export default function WebsitesPage() {
             </p>
           </div>
 
-          <ol className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid sm:mt-16 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
-              <li key={step.title} className="rounded-xl border bg-white p-5">
+              <li key={step.title} className="rounded-xl border bg-card p-5">
                 <span className="text-sm font-medium text-muted-foreground">
                   0{index + 1}
                 </span>
                 <h3 className="mt-6 text-xl font-medium tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                   {step.description}
                 </p>
               </li>
@@ -332,9 +334,9 @@ export default function WebsitesPage() {
 
       {/* FAQ */}
       <section className="border-t" id="faq">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <p className="mb-4 text-sm font-medium text-muted-foreground">FAQ</p>
-          <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+        <div className="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
+          <p className="mb-4 text-sm font-medium text-primary">FAQ</p>
+          <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
             Najczęstsze pytania
           </h2>
 
@@ -359,25 +361,25 @@ export default function WebsitesPage() {
       {/* BLOG */}
       {posts.length > 0 && (
         <section className="border-t">
-          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-12 xl:px-20">
-            <p className="mb-4 text-sm font-medium text-muted-foreground">
+          <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
+            <p className="mb-4 text-sm font-medium text-primary">
               Poradniki
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            <h2 className="text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
               Zanim zamówisz stronę
             </h2>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid sm:mt-12 gap-4 md:grid-cols-2">
               {posts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group flex flex-col rounded-2xl border bg-white p-6 transition-colors hover:bg-muted/20"
+                  className="group flex flex-col rounded-xl border bg-card p-6 transition-colors hover:bg-muted/60"
                 >
                   <h3 className="text-lg font-medium tracking-tight">
                     {post.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                     {post.description}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium">
@@ -393,8 +395,8 @@ export default function WebsitesPage() {
 
       {/* CHAT */}
       <section className="border-t">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <h2 className="mb-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+        <div className="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
+          <h2 className="mb-8 text-[2rem] leading-[1.15] font-medium tracking-[-0.04em] sm:text-5xl sm:leading-[1.08]">
             Opowiedz o swojej stronie.
           </h2>
           <Chat

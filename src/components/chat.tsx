@@ -220,11 +220,11 @@ export function Chat({
 
   return (
     <section id="chat" className={cn(className)}>
-      <div className="flex h-[calc(85dvh-10rem)] w-full flex-col overflow-hidden rounded-xl shadow-xl border bg-card">
+      <div className="flex h-[calc(85dvh-10rem)] w-full flex-col overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/30">
         {/* HEADER */}
         <div className="flex items-center gap-3 border-b px-5 py-4">
           <Avatar className="size-9">
-            <AvatarFallback className="bg-foreground text-background">
+            <AvatarFallback className="bg-primary font-medium text-primary-foreground">
               MZ
             </AvatarFallback>
           </Avatar>
@@ -279,14 +279,14 @@ export function Chat({
           )}
 
           {showSuggestions && (
-  <div className="mt-4 flex flex-wrap gap-2 pl-10">
+  <div className="mt-4 flex flex-wrap gap-2 sm:pl-10">
     {suggestions.map((suggestion) => (
       <Button
         key={suggestion}
         type="button"
         variant="outline"
         size="sm"
-        className="h-auto min-h-8 max-w-full shrink rounded-full py-1.5 text-left whitespace-normal"
+        className="h-auto min-h-9 max-w-full shrink rounded-md py-1.5 text-left whitespace-normal"
         onClick={() => sendMessage(suggestion)}
       >
         {suggestion}
@@ -303,7 +303,7 @@ export function Chat({
               e.preventDefault();
               sendMessage();
             }}
-            className="flex items-end gap-2 rounded-2xl border bg-background p-0.5 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
+            className="flex items-end gap-2 rounded-lg border border-input bg-background p-1.5 transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30"
           >
             <Textarea
               value={input}
@@ -317,14 +317,14 @@ export function Chat({
               aria-label="Twoja wiadomość"
               placeholder="Opowiedz o swoim pomyśle..."
               rows={1}
-              className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-3 text-[16px] leading-6 outline-none placeholder:text-muted-foreground sm:text-sm"
+              className="max-h-32 min-h-10 flex-1 resize-none rounded-none border-0 bg-transparent px-2.5 py-2 text-[16px] leading-6 shadow-none outline-none placeholder:text-muted-foreground focus-visible:ring-0 sm:text-sm dark:bg-transparent"
             />
 
             <Button
               type="submit"
               aria-label="Wyślij wiadomość"
               disabled={!input.trim() || isTyping}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-opacity disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-primary/85 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
             >
               <ArrowUp className="size-4" />
             </Button>
