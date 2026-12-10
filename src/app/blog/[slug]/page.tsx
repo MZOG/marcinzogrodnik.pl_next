@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/page-sections";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import {
   getAllPosts,
   getPostBySlug,
   getRelatedPosts,
+  getTotalPages,
   markdownToHtml,
+  parsePageParam,
 } from "@/lib/blog";
+import { BlogList, blogPageHref } from "@/components/blog-list";
 
 import { Chat } from "@/components/chat";
 
@@ -21,14 +24,37 @@ type Props = {
 
 const SITE_URL = "https://marcinzogrodnik.pl";
 
+// Ta sama trasa obsługuje wpisy (/blog/<slug>) i strony listy (/blog/2, /blog/3...).
 export function generateStaticParams() {
-  return getAllPosts().map((post) => ({
-    slug: post.slug,
+  const pages = Array.from({ length: getTotalPages() - 1 }, (_, i) => ({
+    slug: String(i + 2),
   }));
+
+  return [...getAllPosts().map((post) => ({ slug: post.slug })), ...pages];
+}
+
+function getListPage(slug: string): number | null {
+  const page = parsePageParam(slug);
+  if (page === null) return null;
+  if (page === 1) permanentRedirect("/blog");
+  if (page > getTotalPages()) notFound();
+  return page;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+
+  const listPage = getListPage(slug);
+  if (listPage !== null) {
+    const path = blogPageHref(listPage);
+    return {
+      title: `Poradniki o stronach internetowych i aplikacjach - strona ${listPage}`,
+      description: `Poradniki o tworzeniu stron internetowych, aplikacji i produktów cyfrowych, strona ${listPage} z ${getTotalPages()}.`,
+      alternates: { canonical: path },
+      openGraph: { url: path, type: "website" },
+    };
+  }
+
   const post = getPostBySlug(slug);
 
   if (!post) {
@@ -80,6 +106,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
+
+  const listPage = getListPage(slug);
+  if (listPage !== null) {
+    return <BlogList page={listPage} />;
+  }
 
   const post = getPostBySlug(slug);
 

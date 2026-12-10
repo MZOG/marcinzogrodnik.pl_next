@@ -113,3 +113,20 @@ export async function markdownToHtml(markdown: string) {
 
   return result.toString();
 }
+
+// Paginacja listy wpisów: /blog to strona 1, /blog/2, /blog/3 itd.
+export const POSTS_PER_PAGE = 5;
+
+export function getTotalPages(): number {
+  return Math.max(1, Math.ceil(getAllPosts().length / POSTS_PER_PAGE));
+}
+
+export function getPostsPage(page: number): BlogPost[] {
+  const start = (page - 1) * POSTS_PER_PAGE;
+  return getAllPosts().slice(start, start + POSTS_PER_PAGE);
+}
+
+// Numer strony w adresie /blog/<n>. Zwraca null, gdy segment nie jest liczbą.
+export function parsePageParam(segment: string): number | null {
+  return /^[1-9]\d*$/.test(segment) ? Number(segment) : null;
+}

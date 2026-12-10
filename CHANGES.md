@@ -13,6 +13,25 @@ Format wpisu:
 
 ---
 
+## 2026-12-10 - Kafelki na liście bloga, badge „Nowy”
+Źródło: sesja lokalna
+- `src/components/blog-list.tsx`: wpisy jako kafelki (karta z tagami, tytułem, opisem, datą i „Czytaj →”). Pierwszy kafelek na każdej stronie jest szeroki, pozostałe 4 w siatce 2×2 (na telefonie jedna kolumna).
+- Najnowszy opublikowany wpis ma badge „Nowy” i wyróżnioną ramkę; badge przechodzi sam na kolejny wpis po publikacji.
+- Daty w formacie „9 grudnia 2026”.
+- Powód: prośba Marcina o ładniejszy wygląd listy i oznaczenie najnowszego wpisu.
+
+## 2026-12-10 - Paginacja bloga (/blog, /blog/2, /blog/3...)
+Źródło: sesja lokalna
+- 5 wpisów na stronę (`POSTS_PER_PAGE` w `src/lib/blog.ts`). Lista jest we wspólnym komponencie `src/components/blog-list.tsx` z nawigacją: Nowsze wpisy / numery stron / Starsze wpisy.
+- Strony 2+ obsługuje trasa `src/app/blog/[slug]/page.tsx` (numer zamiast sluga): własny tytuł, canonical, okruszki „Blog / Strona N”. `/blog/1` przekierowuje (308) na `/blog`, numer poza zakresem daje 404. Strony listy są w `sitemap.xml`.
+- Wpis nie może mieć sluga składającego się z samych cyfr (kolidowałby z numerem strony).
+- Powód: prośba Marcina o paginację z adresami /blog/2, /blog/3.
+
+## 2026-12-10 - Czytelniejsza lista wpisów na /blog
+Źródło: sesja lokalna
+- `src/app/blog/page.tsx`: tytuły wpisów 22/28 px z wysokością linii 1,3/1,25 (wcześniej leading-6 przy 30 px - linie nachodziły na siebie), opis 15/16 px z wysokością linii ok. 1,65 i szerokością do ok. 70 znaków, metadane 13 px z zawijaniem, tytuł podświetla się akcentem po najechaniu.
+- Powód: prośba Marcina, lista źle się czytała.
+
 ## 2026-12-10 - Ciemny motyw, Manrope, podstrony /uslugi, /proces, /opinie, okruszki
 Źródło: sesja lokalna
 - Ciemny wygląd inspirowany 7apps.pl: granatowa czerń #11151C, karty #171D27, tekst #F1F3F7, akcent #A9BBDF (`globals.css`), font Manrope (`layout.tsx`), wariant logo na ciemne tło `public/mz-logo-dark.svg` (jasna część zamiast granatowej, niebieska bez zmian).

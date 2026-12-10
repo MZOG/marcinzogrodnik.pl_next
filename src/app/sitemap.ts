@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts, getLastModified } from "@/lib/blog";
+import { getAllPosts, getLastModified, getTotalPages } from "@/lib/blog";
 
 const BASE_URL = "https://marcinzogrodnik.pl";
 
@@ -38,6 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...Array.from({ length: getTotalPages() - 1 }, (_, i) => ({
+      url: `${BASE_URL}/blog/${i + 2}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
     ...blogPosts,
   ];
 }
