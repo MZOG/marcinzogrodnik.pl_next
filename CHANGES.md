@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-11 - Publikacja wpisu strona-internetowa-dla-prawnika
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `strona-internetowa-dla-prawnika` (O): `published: true`, data zmieniona na 2026-12-11.
+- Powód: najstarszy wpis z kolejki (data 2026-12-18); w kolejce zostaje 9 wpisów, więc uzupełnianie niepotrzebne.
+
 ## 2026-12-10 - Czytelniejsze opinie klientów
 Źródło: sesja lokalna
 - `src/components/testimonials.tsx`: treść opinii w kolorze tekstu głównego (#F1F3F7) zamiast szarego i większa czcionka (16 px na telefonie, 17 px od 640 px). Zmiana działa na stronie głównej i na `/opinie`.

@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa dla prawnika - co powinna zawierać strona kancelarii?"
 description: "Jak zbudować stronę internetową kancelarii lub adwokata: opis specjalizacji, zaufanie, formularz kontaktowy, zasady informowania o usługach i widoczność w Google."
-date: "2026-12-18"
+date: "2026-12-11"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Prawnik
