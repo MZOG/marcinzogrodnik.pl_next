@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-13 - Publikacja wpisu jak-zwiekszyc-liczbe-zapytan-ze-strony-internetowej
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `jak-zwiekszyc-liczbe-zapytan-ze-strony-internetowej` (O): `published: true`, data zmieniona na 2026-12-13.
+- Powód: najstarszy wpis z kolejki (data 2026-12-20); w kolejce zostaje 8 wpisów, więc uzupełnianie niepotrzebne.
+
 ## 2026-12-11 - Publikacja wpisu strona-internetowa-dla-prawnika
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `strona-internetowa-dla-prawnika` (O): `published: true`, data zmieniona na 2026-12-11.

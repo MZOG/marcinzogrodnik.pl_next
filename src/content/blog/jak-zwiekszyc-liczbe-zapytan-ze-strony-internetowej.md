@@ -1,9 +1,9 @@
 ---
 title: "Jak zwiększyć liczbę zapytań ze strony internetowej? 8 sprawdzonych sposobów"
 description: "Strona ma odwiedziny, ale nikt nie pisze? Sprawdź, jak zwiększyć liczbę zapytań od klientów: wyraźne wezwanie do działania, formularz, opinie, szybkość i jasna oferta."
-date: "2026-12-20"
+date: "2026-12-13"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Konwersja
