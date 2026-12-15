@@ -1,9 +1,9 @@
 ---
 title: "Lokalne SEO dla firm na Śląsku - jak pojawić się w Google na frazy z nazwą miasta?"
 description: "Jak firma z Katowic, Gliwic czy Zabrza może zyskać widoczność w Google na lokalne frazy: Profil Firmy, strona, opinie i spójne dane. Praktyczny poradnik krok po kroku."
-date: "2026-12-22"
+date: "2026-12-15"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Śląsk
