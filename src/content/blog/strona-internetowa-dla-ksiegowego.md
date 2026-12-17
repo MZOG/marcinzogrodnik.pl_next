@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa dla księgowego - jak pozyskiwać klientów do biura rachunkowego?"
 description: "Co powinna zawierać strona biura rachunkowego lub księgowej: pakiety usług, cennik, formularz wyceny, zaufanie i widoczność w Google na frazy typu „księgowa online”."
-date: "2026-12-24"
+date: "2026-12-17"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Księgowość
