@@ -1,9 +1,9 @@
 ---
 title: "Asystent AI na stronie internetowej - czy warto i jak to działa w małej firmie?"
 description: "Czym różni się asystent AI od starego chatbota, co może robić na stronie firmy, czego nie powinien robić i jak go wdrożyć tak, żeby pomagał zdobywać klientów."
-date: "2026-12-26"
+date: "2026-12-19"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - AI
   - Strony WWW
