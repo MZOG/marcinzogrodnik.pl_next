@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa Gliwice - jak powinna wyglądać strona firmy B2B?"
 description: "Strona dla firmy z Gliwic, która sprzedaje innym firmom: jasna oferta, realizacje, proces współpracy, formularz zapytania ofertowego i widoczność na frazy branżowe."
-date: "2026-12-28"
+date: "2026-12-21"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Śląsk

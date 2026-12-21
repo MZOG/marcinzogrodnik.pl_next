@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-21 - Publikacja wpisu strona-internetowa-gliwice-firma-b2b
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `strona-internetowa-gliwice-firma-b2b` (L): `published: true`, data zmieniona na 2026-12-21.
+- Powód: najstarszy wpis z kolejki (data 2026-12-28); w kolejce zostaje 4 wpisy, więc uzupełnianie niepotrzebne.
+
 ## 2026-12-19 - Publikacja wpisu asystent-ai-na-stronie-internetowej
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `asystent-ai-na-stronie-internetowej` (AI): `published: true`, data zmieniona na 2026-12-19.
