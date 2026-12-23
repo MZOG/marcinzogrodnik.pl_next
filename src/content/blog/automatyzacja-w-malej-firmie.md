@@ -1,9 +1,9 @@
 ---
 title: "Automatyzacja w małej firmie - 7 zadań, których nie musisz już robić ręcznie"
 description: "Praktyczne przykłady automatyzacji dla małych firm: zapytania ze strony, faktury, przypomnienia, raporty i integracje. Od czego zacząć i ile to daje."
-date: "2026-12-30"
+date: "2026-12-23"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Automatyzacje
   - AI
