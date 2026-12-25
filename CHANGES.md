@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-25 - Publikacja wpisu widocznosc-firmy-w-chatgpt-i-wyszukiwarkach-ai
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `widocznosc-firmy-w-chatgpt-i-wyszukiwarkach-ai` (AI): `published: true`, data zmieniona na 2026-12-25.
+- Powód: najstarszy wpis z kolejki (data 2027-01-01); w kolejce zostają 2 wpisy, część B (uzupełnianie) nie była wykonywana w tym przebiegu.
+
 ## 2026-12-23 - Publikacja wpisu automatyzacja-w-malej-firmie
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `automatyzacja-w-malej-firmie` (AI): `published: true`, data zmieniona na 2026-12-23.

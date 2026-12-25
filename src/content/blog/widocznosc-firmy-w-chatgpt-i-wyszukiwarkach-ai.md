@@ -1,9 +1,9 @@
 ---
 title: "Jak sprawić, żeby ChatGPT polecał Twoją firmę? Widoczność w wyszukiwarkach AI"
 description: "Coraz więcej klientów pyta o usługi ChatGPT, Perplexity lub Google AI. Co zrobić na stronie, żeby AI znało Twoją firmę i ją polecało: struktura, dane strukturalne, llms.txt i konkretne treści."
-date: "2027-01-01"
+date: "2026-12-25"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - AI
   - SEO
