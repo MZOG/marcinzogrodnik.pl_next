@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa Tychy - jak lokalny usługodawca może zbierać rezerwacje online?"
 description: "Strona dla salonu, gabinetu lub warsztatu z Tychów: rezerwacje online, przypomnienia, Profil Firmy w Google i widoczność na frazy z nazwą miasta. Praktyczny poradnik."
-date: "2027-01-03"
+date: "2026-12-27"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Śląsk

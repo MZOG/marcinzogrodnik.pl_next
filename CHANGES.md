@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-27 - Publikacja wpisu strona-internetowa-tychy-rezerwacje-online
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `strona-internetowa-tychy-rezerwacje-online` (L): `published: true`, data zmieniona na 2026-12-27.
+- Powód: najstarszy wpis z kolejki (data 2027-01-03); w kolejce zostaje 1 wpis, więc wykonano uzupełnianie kolejki (część B).
+
 ## 2026-12-25 - Publikacja wpisu widocznosc-firmy-w-chatgpt-i-wyszukiwarkach-ai
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `widocznosc-firmy-w-chatgpt-i-wyszukiwarkach-ai` (AI): `published: true`, data zmieniona na 2026-12-25.
