@@ -13,6 +13,16 @@ Format wpisu:
 
 ---
 
+## 2026-12-27 - 5 nowych wpisów w kolejce
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Powód: po publikacji w kolejce został 1 wpis. Rytm typów: O, L, AI, O, L (po `ai-na-stronie-internetowej-zastosowania`, AI).
+- 2027-01-07 `polityka-prywatnosci-i-cookies-na-stronie-firmowej` (O) - co zawiera polityka prywatności i kiedy potrzebny jest baner cookies.
+- 2027-01-09 `strona-internetowa-sosnowiec-rzemieslnik-zlecenia` (L, Sosnowiec) - strona rzemieślnika i firmy remontowej, wycena przez formularz.
+- 2027-01-11 `ai-act-chatbot-na-stronie-firmy` (AI) - przejrzystość chatbotów wg AI Act od 2.08.2026. Podstawa: wyszukiwanie w sieci, m.in. gov.pl „AI Act - co się zmieniło 2 sierpnia 2026 roku” oraz polskie portale branżowe (Forsal, Grant Thornton, iFirma); w tekście bez liczb i kar, z zaleceniem weryfikacji u prawnika.
+- 2027-01-13 `strona-internetowa-dla-trenera-personalnego` (O) - wpis branżowy dla trenerów personalnych.
+- 2027-01-15 `strona-internetowa-zabrze-rekrutacja-pracownikow` (L, Zabrze) - rekrutacja pracowników przez stronę firmy.
+- `src/lib/contact.ts` bez zmian: Sosnowiec i Zabrze są już w SERVED_CITIES.
+
 ## 2026-12-27 - Publikacja wpisu strona-internetowa-tychy-rezerwacje-online
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `strona-internetowa-tychy-rezerwacje-online` (L): `published: true`, data zmieniona na 2026-12-27.
