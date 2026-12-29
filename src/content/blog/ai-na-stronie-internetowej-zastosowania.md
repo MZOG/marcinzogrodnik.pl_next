@@ -1,9 +1,9 @@
 ---
 title: "Jak AI może usprawnić stronę internetową firmy? 6 praktycznych zastosowań"
 description: "Sztuczna inteligencja na stronie firmowej w praktyce: asystent AI, wyszukiwarka, kwalifikacja zapytań, treści, tłumaczenia i automatyczne podsumowania. Co działa, a co jest tylko modą."
-date: "2027-01-05"
+date: "2026-12-29"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - AI
   - Strony WWW

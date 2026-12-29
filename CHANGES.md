@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-29 - Publikacja wpisu ai-na-stronie-internetowej-zastosowania
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `ai-na-stronie-internetowej-zastosowania` (AI): `published: true`, data zmieniona na 2026-12-29.
+- Powód: najstarszy wpis z kolejki (data 2027-01-05); w kolejce zostaje 5 wpisów, więc bez uzupełniania.
+
 ## 2026-12-27 - 5 nowych wpisów w kolejce
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Powód: po publikacji w kolejce został 1 wpis. Rytm typów: O, L, AI, O, L (po `ai-na-stronie-internetowej-zastosowania`, AI).
