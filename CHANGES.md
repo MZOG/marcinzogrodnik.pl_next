@@ -13,6 +13,11 @@ Format wpisu:
 
 ---
 
+## 2026-12-31 - Publikacja wpisu polityka-prywatnosci-i-cookies-na-stronie-firmowej
+Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
+- Opublikowano wpis `polityka-prywatnosci-i-cookies-na-stronie-firmowej` (O): `published: true`, data zmieniona na 2026-12-31.
+- Powód: najstarszy wpis z kolejki (data 2027-01-07); w kolejce zostają 4 wpisy, więc bez uzupełniania.
+
 ## 2026-12-29 - Publikacja wpisu ai-na-stronie-internetowej-zastosowania
 Źródło: zadanie w chmurze „Blog: publikacja kolejnego posta co 2 dni”
 - Opublikowano wpis `ai-na-stronie-internetowej-zastosowania` (AI): `published: true`, data zmieniona na 2026-12-29.

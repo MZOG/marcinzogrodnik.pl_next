@@ -1,9 +1,9 @@
 ---
 title: "Polityka prywatności i cookies na stronie firmowej - co powinna zawierać?"
 description: "Czy Twoja strona potrzebuje polityki prywatności i banera cookies? Co zwykle się w nich znajduje, kiedy baner jest potrzebny i jak nie popełnić typowych błędów."
-date: "2027-01-07"
+date: "2026-12-31"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Biznes
