@@ -1,9 +1,9 @@
 ---
 title: "Strona internetowa Sosnowiec - jak rzemieślnik i firma remontowa mogą zdobywać zlecenia z Google?"
 description: "Strona dla firmy remontowej, instalatora lub rzemieślnika z Sosnowca: zakres usług, zdjęcia realizacji, wycena przez formularz i widoczność na frazy z nazwą miasta."
-date: "2027-01-09"
+date: "2027-01-01"
 author: "Marcin Zogrodnik"
-published: false
+published: true
 tags:
   - Strony WWW
   - Śląsk
